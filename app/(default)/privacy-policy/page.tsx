@@ -6,7 +6,7 @@ export const metadata = {
 };
 
 const H2 = "mt-10 mb-3 text-xl font-bold text-fg";
-const P = "mb-4 text-[15px] leading-relaxed text-fg/55";
+const P = "mb-4 text-[15px] leading-relaxed text-fg/65";
 const A =
   "text-accent-300 underline underline-offset-2 hover:text-accent-200";
 
@@ -14,10 +14,10 @@ export default function PrivacyPolicy() {
   return (
     <section className="mx-auto max-w-3xl px-4 pb-16 pt-36 sm:px-6 md:pt-44">
       <p className="eyebrow">Legal</p>
-      <h1 className="mb-4 mt-5 text-4xl font-bold tracking-tight text-fg md:text-5xl">
+      <h1 className="mb-4 mt-5 text-4xl font-semibold tracking-tight text-fg md:text-5xl">
         Privacy Policy
       </h1>
-      <p className="mb-10 text-sm text-fg/55">
+      <p className="mb-10 text-sm text-fg/65">
         Effective date: September 25, 2026 · Last updated: November 8, 2026
       </p>
 
@@ -50,7 +50,7 @@ export default function PrivacyPolicy() {
       </p>
 
       <h2 className={H2}>Information we do not collect</h2>
-      <ul className="mb-4 list-disc space-y-1.5 pl-5 text-[15px] text-fg/55">
+      <ul className="mb-4 list-disc space-y-1.5 pl-5 text-[15px] text-fg/65">
         <li>
           No account or sign-in. We do not ask for your name, email or phone
           number.
@@ -118,7 +118,7 @@ export default function PrivacyPolicy() {
       </p>
 
       <h2 className={H2}>How information is used</h2>
-      <ul className="mb-4 list-disc space-y-1.5 pl-5 text-[15px] text-fg/55">
+      <ul className="mb-4 list-disc space-y-1.5 pl-5 text-[15px] text-fg/65">
         <li>
           To run our games, deliver what you purchase and restore purchases.
         </li>

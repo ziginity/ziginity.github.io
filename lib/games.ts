@@ -43,6 +43,9 @@ export type Game = {
   features: Feature[];
   icon: StaticImageData;
   hero: Shot[];
+  /** Light images blurred behind the hero as its ambient color; defaults to
+   *  the hero shots. Set it when a hero shot is too dark to glow. */
+  glow?: StaticImageData[];
   gallery: Shot[];
   /** Store listings; only live ones are shown (see lib/store-status.ts). */
   links: StoreLink[];
@@ -213,6 +216,7 @@ export const games: Game[] = [
       { src: MeBoard, alt: "The Mystical East: a level board" },
       { src: MeNight, alt: "The Mystical East: Night Ink palette" },
     ],
+    glow: [MeBoard, MeIcon],
     gallery: [
       { src: MeHome, alt: "The Mystical East home screen" },
       { src: MeJourney, alt: "The Mystical East journey map" },

@@ -12,27 +12,22 @@
   @apply px-4 py-2 text-[13px];
 }
 
-/* Primary: bright white glass with night ink, as in the Ring music app. */
+/* Primary: a solid ink capsule with white text, as Apple's filled buttons. */
 .btn-primary {
-  @apply bg-fg text-ink-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_10px_30px_-12px_rgba(100,210,255,0.7)] hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_14px_36px_-12px_rgba(100,210,255,0.9)] active:translate-y-0;
+  @apply bg-fg text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_6px_16px_-8px_rgba(0,0,0,0.5)] hover:bg-[#424245] active:scale-[0.97];
 }
 
-/* Glass secondary, tinted from the foreground so it works in both themes. */
+/* Secondary: a liquid-glass capsule. */
 .btn-ghost {
-  @apply glass text-fg hover:-translate-y-0.5 hover:border-fg/25 hover:bg-fg/12 active:translate-y-0;
+  @apply glass text-fg hover:bg-white/60 active:scale-[0.97];
 }
 
-/* Section label: small, wide-tracked, with a cyan pip. */
+/* Section label: small and quiet, Apple-style (no pip, no tracking). */
 .eyebrow {
-  @apply inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] text-fg/55 uppercase;
+  @apply inline-flex items-center gap-2 text-[15px] font-semibold text-fg/55;
 }
 
-.eyebrow::before {
-  content: "";
-  @apply inline-block h-1.5 w-1.5 rounded-full bg-accent-500 shadow-[0_0_10px_2px_rgba(100,210,255,0.55)];
-}
-
-/* Panel: a lifted card on the base. */
+/* Panel: a white content card. */
 .panel {
-  @apply glass;
+  @apply surface;
 }

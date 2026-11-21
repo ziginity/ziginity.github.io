@@ -11,8 +11,8 @@ const MARK =
   "M55.15 44.55L60.37 39.02A16 16 0 1 1 60.37 60.98L50 50L33 32L15 50L33 68L44.85 55.45";
 
 /**
- * Liquid-glass mark in a thin ring: the stroke is a mask over a teal → indigo → violet
- * gradient (the night colors), with a diagonal highlight, a thin bright rim
+ * Liquid-glass mark in a thin ring: the stroke is a mask over a graphite → black
+ * gradient (monochrome, for the white page), with a diagonal highlight, a thin bright rim
  * (the stroke minus an eroded copy of itself) and a soft drop shadow.
  * Same artwork as app/icon.svg (which has no ring); ids are scoped so two logos can share a page.
  */
@@ -38,9 +38,9 @@ function GlassMark({ className = "" }: { className?: string }) {
     >
       <defs>
         <linearGradient id={`${id}glass`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#7ee8f5" stopOpacity=".96" />
-          <stop offset=".5" stopColor="#5b6cff" stopOpacity=".9" />
-          <stop offset="1" stopColor="#a45cff" stopOpacity=".92" />
+          <stop offset="0" stopColor="#5a5a5a" stopOpacity=".96" />
+          <stop offset=".5" stopColor="#1f1f1f" stopOpacity=".9" />
+          <stop offset="1" stopColor="#000000" stopOpacity=".92" />
         </linearGradient>
         <linearGradient id={`${id}spec`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#fff" stopOpacity=".55" />
@@ -59,7 +59,7 @@ function GlassMark({ className = "" }: { className?: string }) {
           {stroke}
         </mask>
         <filter id={`${id}shadow`} x="-30%" y="-30%" width="160%" height="160%">
-          <feFlood floodColor="#120a40" floodOpacity=".55" />
+          <feFlood floodColor="#000" floodOpacity=".25" />
           <feComposite in2="SourceAlpha" operator="in" />
           <feGaussianBlur stdDeviation="2.5" />
           <feOffset dy="3" />

@@ -33,7 +33,7 @@ export default function Trailer({
 
   return (
     <div
-      className={`relative overflow-hidden ${vertical ? "mx-auto aspect-[9/16] w-full max-w-[340px]" : "aspect-video"} rounded-3xl border border-fg/10 bg-ink-900 shadow-[0_50px_120px_-50px_rgba(0,0,0,1)]`}
+      className={`relative overflow-hidden ${vertical ? "mx-auto aspect-[9/16] w-full max-w-[340px]" : "aspect-video"} rounded-3xl border border-fg/10 bg-ink-900 shadow-[0_50px_120px_-50px_rgba(0,0,0,0.45)]`}
     >
       {playing ? (
         <iframe

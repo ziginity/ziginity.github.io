@@ -5,10 +5,10 @@ import Link from "next/link";
 
 import Logo from "./logo";
 
-const NAV = "text-sm text-fg/60 transition hover:text-fg";
+const NAV = "text-[13px] font-medium text-fg/70 transition hover:text-fg";
 
 export default function Header() {
-  // The header gains a solid glass surface once the page scrolls under it.
+  // The capsule always floats; it lifts a little more once content passes under it.
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -20,12 +20,10 @@ export default function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-40">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <div
-          className={`mt-3 flex h-14 items-center justify-between gap-3 rounded-2xl px-3 transition-all duration-300 sm:px-4 ${
-            scrolled
-              ? "glass"
-              : "border border-transparent bg-transparent"
+          className={`glass mt-3 flex h-14 items-center justify-between gap-3 rounded-full pl-4 pr-2 transition-all duration-300 ${
+            scrolled ? "bg-white/55" : ""
           }`}
         >
           <Logo />

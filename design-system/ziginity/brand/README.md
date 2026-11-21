@@ -3,7 +3,7 @@
 The mark is **Zig-finity**: an infinity loop drawn in one stroke, sharp on the
 left (zig) and round on the right (infinity), in the order of the name, with one strand passing under the
 other at the crossing (the twist). It is rendered as tinted liquid glass
-(teal `#7ee8f5` → indigo `#5b6cff` → violet `#a45cff`), never on a tile.
+(white `#ffffff` → silver `#cfcfcf` → grey `#8a8a8a`), never on a tile.
 
 **Two versions:**
 

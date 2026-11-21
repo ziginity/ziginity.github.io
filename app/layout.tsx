@@ -37,11 +37,6 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} scroll-smooth`}>
       <body className="font-inter tracking-tight text-fg antialiased">
-        <div aria-hidden="true" className="sky">
-          <span />
-          <span />
-          <span />
-        </div>
         <div className="flex min-h-screen flex-col overflow-hidden supports-[overflow:clip]:overflow-clip">
           {children}
         </div>

@@ -55,7 +55,7 @@ export default function Footer({ border = false }: { border?: boolean }) {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-fg/10 py-6 text-[13px] text-fg/55">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-fg/10 py-6 text-[13px] text-fg/65">
           <span>&copy; {new Date().getFullYear()} Ziginity</span>
           <span>Made with care, played offline.</span>
         </div>

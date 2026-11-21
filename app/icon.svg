@@ -2,14 +2,14 @@
 <!-- Favicon: the Zig-finity mark in its ring, flat (no glass) so it stays crisp at 16-32px. -->
 <defs>
 <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#7ee8f5"/>
-<stop offset=".5" stop-color="#5b6cff"/>
-<stop offset="1" stop-color="#a45cff"/>
+<stop offset="0" stop-color="#5a5a5a"/>
+<stop offset=".5" stop-color="#1f1f1f"/>
+<stop offset="1" stop-color="#000000"/>
 </linearGradient>
 <linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="10" y1="30" x2="90" y2="70">
-<stop offset="0" stop-color="#7ee8f5"/>
-<stop offset=".5" stop-color="#5b6cff"/>
-<stop offset="1" stop-color="#a45cff"/>
+<stop offset="0" stop-color="#5a5a5a"/>
+<stop offset=".5" stop-color="#1f1f1f"/>
+<stop offset="1" stop-color="#000000"/>
 </linearGradient>
 </defs>
 <circle cx="50" cy="50" r="45.5" fill="none" stroke="url(#g)" stroke-width="7"/>
