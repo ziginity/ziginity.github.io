@@ -13,11 +13,18 @@ on the free [Cruip "Simple Light"](https://simple.cruip.com/) landing template.
 | https://ziginity.github.io/ | `app/(default)/page.tsx` |
 | https://ziginity.github.io/chess-bang/ | `app/(default)/chess-bang/page.tsx` |
 | https://ziginity.github.io/mystical-east/ | `app/(default)/mystical-east/page.tsx` |
+| https://ziginity.github.io/ring-a-ding/ | `app/(default)/ring-a-ding/page.tsx` |
 | https://ziginity.github.io/privacy-policy/ | `app/(default)/privacy-policy/page.tsx` |
 | https://ziginity.github.io/term-of-use/ | `app/(default)/term-of-use/page.tsx` |
 
 Game copy, screenshots, store links and feature icons live in `lib/games.ts`;
-both game pages render `components/game-detail.tsx`.
+every game page renders `components/game-detail.tsx`.
+
+Store buttons appear only once a listing is live, checked at build time; the
+deploy workflow rebuilds daily (`lib/store-status.ts`). A game marked
+`hiddenUntilLive` (Ring-a-Ding, while in review) stays off the whole site
+until both stores list it. Preview it locally with
+`PREVIEW_ALL_GAMES=1 pnpm dev`.
 
 ## Development
 

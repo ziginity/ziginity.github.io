@@ -1,12 +1,17 @@
 import Link from "next/link";
 
-import { games } from "@/lib/games";
+import { listedGames } from "@/lib/store-status";
 
 import Logo from "./logo";
 
 const LINK = "text-fg/60 transition hover:text-fg";
 
-export default function Footer({ border = false }: { border?: boolean }) {
+export default async function Footer({
+  border = false,
+}: {
+  border?: boolean;
+}) {
+  const games = await listedGames();
   return (
     <footer className={border ? "border-t border-fg/10" : ""}>
       <div className="mx-auto max-w-6xl px-4 sm:px-6">

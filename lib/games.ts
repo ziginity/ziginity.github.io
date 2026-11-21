@@ -23,9 +23,23 @@ import MeNight from "@/public/images/games/mystical-east/7_night.webp";
 import MeLantern from "@/public/images/games/mystical-east/8_lantern.webp";
 import MeTrailerPoster from "@/public/images/games/mystical-east/trailer-poster.webp";
 
+import RdIcon from "@/public/images/games/ring-a-ding/icon.png";
+import RdNotes from "@/public/images/games/ring-a-ding/1_notes.webp";
+import RdDawn from "@/public/images/games/ring-a-ding/2_dawn.webp";
+import RdBand from "@/public/images/games/ring-a-ding/3_band.webp";
+import RdInstruments from "@/public/images/games/ring-a-ding/4_instruments.webp";
+import RdSongs from "@/public/images/games/ring-a-ding/5_songs.webp";
+import RdHome from "@/public/images/games/ring-a-ding/6_home.webp";
+
 export type Shot = { src: StaticImageData; alt: string };
 export type Feature = { title: string; body: string; icon: string };
-export type StoreLink = { label: string; href: string };
+export type StoreLink = {
+  label: string;
+  href: string;
+  /** App Store only: find the listing by bundle id while `href` has no
+   *  /id… yet (see lib/store-status.ts). */
+  bundleId?: string;
+};
 /** A headline number shown as a strip under the game hero. */
 export type Stat = { value: string; label: string };
 
@@ -49,6 +63,11 @@ export type Game = {
   gallery: Shot[];
   /** Store listings; only live ones are shown (see lib/store-status.ts). */
   links: StoreLink[];
+  /** Leave the game off the whole site until every store link is live
+   *  (see lib/store-status.ts). For a game still in review. */
+  hiddenUntilLive?: boolean;
+  /** schema.org applicationSubCategory; defaults to "Puzzle". */
+  genre?: string;
   /** YouTube video; `vertical` for a 9:16 Short. */
   trailer?: { id: string; poster: StaticImageData; vertical?: boolean };
 };
@@ -71,6 +90,11 @@ const ICON = {
   leaf: "M3 13C3 6 7 3 14 2c-1 7-4 11-11 11Zm0 0 6-6",
   palette:
     "M8 1.5a6.5 6.5 0 1 0 0 13c.9 0 1.5-.6 1.5-1.4 0-1 .7-1.6 1.7-1.6h1.3c1.1 0 2-.9 2-2 0-4.4-2.9-8-6.5-8ZM5 8h.01M6.5 5h.01M10 4.8h.01",
+  ring: "M8 1.5a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13ZM8 8l3.5-3.5M8 1.5v1.5",
+  star: "M8 1.5l1.9 4.1 4.4.5-3.3 3 .9 4.4L8 11.3l-3.9 2.2.9-4.4-3.3-3 4.4-.5Z",
+  headphones:
+    "M2.5 11V8a5.5 5.5 0 0 1 11 0v3M2.5 10h2v4h-2zM11.5 10h2v4h-2z",
+  tap: "M6 14V5.5a1.25 1.25 0 0 1 2.5 0V9l3.5.6c.8.1 1.3.9 1.1 1.7L12.3 14M3 4.5a4 4 0 0 1 8.5 0",
 } as const;
 
 export const games: Game[] = [
@@ -239,6 +263,84 @@ export const games: Game[] = [
     ],
     trailer: { id: "t5rvjHcfwKU", poster: MeTrailerPoster, vertical: true },
   },
+  {
+    slug: "ring-a-ding",
+    name: "Ring-a-Ding: Tap the Melody",
+    shortName: "Ring-a-Ding",
+    tag: "Rhythm game",
+    subtitle: "Play real songs with one tap",
+    short:
+      "A needle circles the ring. Tap as it passes each note, and you play the next note of a melody you know.",
+    intro: [
+      "Tap in time and play the song. Ring-a-Ding is a relaxing rhythm game where every tap is a real note of a melody you know.",
+      "A needle circles the ring. Tap anywhere as it passes each note, and you play the next note of the tune on the instrument you chose, with a band or a piano playing along. The music follows your tempo and lets you breathe at the end of each phrase, so it feels like playing, not like a test.",
+    ],
+    stats: [
+      { value: "100+", label: "Songs" },
+      { value: "11", label: "Instruments" },
+      { value: "3", label: "Stars per song" },
+      { value: "1", label: "Finger to play" },
+    ],
+    features: [
+      {
+        title: "Every tap is a note",
+        body: "Tap anywhere as the needle passes a note, and you play the next note of the tune. The music follows your tempo, so it feels like playing, not like a test.",
+        icon: ICON.ring,
+      },
+      {
+        title: "Over 100 songs",
+        body: "Calm classics, lively classics, folk songs from around the world and Christmas carols: Für Elise, Canon in D, Clair de Lune, Swan Lake, Arirang, Danny Boy, Silent Night and many more.",
+        icon: ICON.music,
+      },
+      {
+        title: "11 instruments",
+        body: "Piano, synth, violin, cello, guitar, harp, flute, sax, bells, marimba and drums. Play the same song on another instrument and it becomes a new song.",
+        icon: ICON.palette,
+      },
+      {
+        title: "A real goal",
+        body: "Every song is played once through, in three parts, with one star for each part. Earn a rank from D to S and come back to play it better.",
+        icon: ICON.star,
+      },
+      {
+        title: "Hear yourself play",
+        body: "Your best take of each song is kept, so you can listen to it again, and share a picture of your result.",
+        icon: ICON.headphones,
+      },
+      {
+        title: "Easy to pick up",
+        body: "One finger is enough. Listen to a song first if you want to learn the tune. No account needed, and you can play offline.",
+        icon: ICON.tap,
+      },
+    ],
+    icon: RdIcon,
+    hero: [
+      { src: RdNotes, alt: "Ring-a-Ding: playing Ode to Joy on piano" },
+      { src: RdBand, alt: "Ring-a-Ding: a carol with the band playing along" },
+    ],
+    glow: [RdBand, RdIcon],
+    gallery: [
+      { src: RdHome, alt: "Ring-a-Ding home screen" },
+      { src: RdNotes, alt: "Ring-a-Ding: playing a song on piano" },
+      { src: RdDawn, alt: "Ring-a-Ding: Canon in D on flute" },
+      { src: RdBand, alt: "Ring-a-Ding: playing with the band" },
+      { src: RdInstruments, alt: "Ring-a-Ding instrument picker" },
+      { src: RdSongs, alt: "Ring-a-Ding song list" },
+    ],
+    links: [
+      {
+        label: "App Store",
+        href: "https://apps.apple.com/us/app/ring-a-ding-tap-the-melody",
+        bundleId: "com.ziginity.ringading",
+      },
+      {
+        label: "Google Play",
+        href: "https://play.google.com/store/apps/details?id=com.ziginity.ringading",
+      },
+    ],
+    hiddenUntilLive: true,
+    genre: "Music",
+  },
 ];
 
 export function getGame(slug: string): Game {
@@ -295,7 +397,7 @@ export function gameJsonLd(game: Game) {
     image: `${SITE_URL}${game.icon.src}`,
     screenshot: game.gallery.map((shot) => `${SITE_URL}${shot.src.src}`),
     applicationCategory: "GameApplication",
-    applicationSubCategory: "Puzzle",
+    applicationSubCategory: game.genre ?? "Puzzle",
     operatingSystem: game.links
       .map((link) => (link.href.includes("apps.apple.com") ? "iOS" : "Android"))
       .join(", "),

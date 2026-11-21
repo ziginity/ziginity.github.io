@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
 
-import { games } from "@/lib/games";
 import { SITE_URL } from "@/lib/site";
+import { listedGames } from "@/lib/store-status";
 
 export const dynamic = "force-static";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const games = await listedGames();
   const paths = [
     "/",
     ...games.map((g) => `/${g.slug}/`),

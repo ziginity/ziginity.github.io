@@ -1,13 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { games } from "@/lib/games";
-import { withLiveLinks } from "@/lib/store-status";
+import { listedGames } from "@/lib/store-status";
 
 /* One tile per game, laid out like Apple's product tiles: name, one line,
-   a single pill, and the screenshots rising from the bottom edge. */
+   a single pill, and the screenshots shown whole at the bottom. All tiles
+   sit in one row at the same size. */
 export default async function Games() {
-  const list = await Promise.all(games.map(withLiveLinks));
+  const list = await listedGames();
+  // Just the two Chess Bang games until Ring-a-Ding is out on both stores.
+  const chessOnly = list.length === 2;
 
   return (
     <section id="games" className="scroll-mt-24">
@@ -18,15 +20,20 @@ export default async function Games() {
             data-aos="fade-up"
           >
             <h2 className="text-4xl font-semibold tracking-[-0.02em] text-fg md:text-5xl">
-              Two boards, one idea.
+              {chessOnly ? "Two boards, one idea." : "One twist each."}
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-fg/60 md:text-xl">
-              Both games turn chess pieces into bombs. Same rule, two
-              completely different moods.
+              {chessOnly
+                ? "Both games turn chess pieces into bombs. Same rule, two completely different moods."
+                : "Chess pieces that are bombs. A ring where every tap is a note. Small games, each built around one idea."}
             </p>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-2 lg:gap-5">
+          <div
+            className={`grid gap-4 lg:gap-5 ${
+              list.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2"
+            }`}
+          >
             {list.map((game, i) => (
               <Link
                 key={game.slug}
@@ -35,7 +42,7 @@ export default async function Games() {
                 data-aos="fade-up"
                 data-aos-delay={i * 80}
               >
-                <div className="surface flex h-full flex-col items-center overflow-hidden rounded-[32px] px-6 pt-12 text-center md:pt-14">
+                <div className="surface flex h-full flex-col items-center rounded-[32px] px-6 pb-8 pt-12 text-center md:pb-10 md:pt-14">
                   <Image
                     src={game.icon}
                     alt=""
@@ -54,13 +61,13 @@ export default async function Games() {
                   </p>
                   <span className="btn-sm btn-primary mt-6">Learn more</span>
 
-                  <div className="mt-10 flex w-full items-end justify-center gap-4 sm:gap-5">
+                  <div className="mt-auto flex w-full items-end justify-center gap-3 pt-10 sm:gap-4">
                     {game.hero.map((shot) => (
                       <Image
                         key={shot.alt}
                         src={shot.src}
                         alt=""
-                        className="-mb-6 w-[40%] max-w-[200px] rounded-t-[18px] shadow-[0_0_0_0.5px_rgba(0,0,0,0.08),0_16px_40px_-16px_rgba(0,0,0,0.3)] transition duration-500 ease-out group-hover:-translate-y-2"
+                        className="w-[44%] max-w-[200px] rounded-[16px] shadow-[0_0_0_0.5px_rgba(0,0,0,0.08),0_16px_40px_-16px_rgba(0,0,0,0.3)] transition duration-500 ease-out group-hover:-translate-y-2"
                       />
                     ))}
                   </div>
