@@ -22,8 +22,9 @@ every game page renders `components/game-detail.tsx`.
 
 Store buttons appear only once a listing is live, checked at build time; the
 deploy workflow rebuilds daily (`lib/store-status.ts`). A game marked
-`hiddenUntilLive` (Ring-a-Ding, while in review) stays off the whole site
-until both stores list it. Preview it locally with
+`hiddenUntilLive` (for a game still in review) stays off the whole site
+until every store lists it. Ring-a-Ding is on Google Play; its App Store
+button appears on its own once Apple lists it. Preview it locally with
 `PREVIEW_ALL_GAMES=1 pnpm dev`.
 
 ## Development

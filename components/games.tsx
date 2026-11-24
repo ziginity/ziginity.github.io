@@ -8,7 +8,7 @@ import { listedGames } from "@/lib/store-status";
    sit in one row at the same size. */
 export default async function Games() {
   const list = await listedGames();
-  // Just the two Chess Bang games until Ring-a-Ding is out on both stores.
+  // Just the two Chess Bang games while any other game is hidden.
   const chessOnly = list.length === 2;
 
   return (

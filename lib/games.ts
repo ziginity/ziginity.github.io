@@ -338,7 +338,6 @@ export const games: Game[] = [
         href: "https://play.google.com/store/apps/details?id=com.ziginity.ringading",
       },
     ],
-    hiddenUntilLive: true,
     genre: "Music",
   },
 ];
