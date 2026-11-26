@@ -6,9 +6,9 @@ import { withLiveLinks } from "@/lib/store-status";
 
 /* Small proof points pulled from the game itself. */
 const PROOF = [
-  "150+ levels",
+  "160+ levels",
   "Play offline",
-  "4 board skins",
+  "5 board skins",
   "4 challenge modes",
 ];
 

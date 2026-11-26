@@ -6,20 +6,20 @@ import { SITE_URL } from "@/lib/site";
 import CbIcon from "@/public/images/games/chess-bang/icon.png";
 import CbHome from "@/public/images/games/chess-bang/1_home.webp";
 import CbBoard from "@/public/images/games/chess-bang/2_board.webp";
-import CbChainPirate from "@/public/images/games/chess-bang/3_chain_pirate.webp";
+import CbChain from "@/public/images/games/chess-bang/3_chain.webp";
 import CbSkins from "@/public/images/games/chess-bang/4_skins.webp";
-import CbChainFrost from "@/public/images/games/chess-bang/5_chain_frost.webp";
+import CbSnowball from "@/public/images/games/chess-bang/5_chain.webp";
 import CbChallenges from "@/public/images/games/chess-bang/6_challenges.webp";
 import CbTrailerPoster from "@/public/images/games/chess-bang/trailer-poster.webp";
 
 import MeIcon from "@/public/images/games/mystical-east/icon.png";
 import MeHome from "@/public/images/games/mystical-east/1_home.webp";
-import MeJourney from "@/public/images/games/mystical-east/2_journey.webp";
-import MeBoard from "@/public/images/games/mystical-east/3_board.webp";
-import MeChain from "@/public/images/games/mystical-east/4_chain.webp";
-import MeSolved from "@/public/images/games/mystical-east/5_solved.webp";
-import MeRegion from "@/public/images/games/mystical-east/6_region.webp";
-import MeNight from "@/public/images/games/mystical-east/7_night.webp";
+import MeBlast from "@/public/images/games/mystical-east/2_blast.webp";
+import MeChain from "@/public/images/games/mystical-east/3_chain.webp";
+import MeSeal from "@/public/images/games/mystical-east/4_seal.webp";
+import MeMirror from "@/public/images/games/mystical-east/5_mirror.webp";
+import MeSets from "@/public/images/games/mystical-east/6_sets.webp";
+import MeBlossom from "@/public/images/games/mystical-east/7_blossom.webp";
 import MeLantern from "@/public/images/games/mystical-east/8_lantern.webp";
 import MeTrailerPoster from "@/public/images/games/mystical-east/trailer-poster.webp";
 
@@ -111,8 +111,8 @@ export const games: Game[] = [
       "A brain teaser for chess fans and logic puzzle lovers, playable offline.",
     ],
     stats: [
-      { value: "150+", label: "Hand-made levels" },
-      { value: "4", label: "Board skins" },
+      { value: "160+", label: "Hand-made levels" },
+      { value: "5", label: "Board skins" },
       { value: "4", label: "Challenge modes" },
       { value: "1", label: "BANG per level" },
     ],
@@ -133,8 +133,8 @@ export const games: Game[] = [
         icon: ICON.prism,
       },
       {
-        title: "150+ hand-made levels",
-        body: "Every chapter teaches a new mechanism, from the first spark to clockwork mirrors and a looking-glass finale.",
+        title: "160+ hand-made levels",
+        body: "Every chapter teaches a new mechanism, from the first spark to clockwork mirrors, a looking-glass finale and the new Snowfall chapter, where snowballs stop rays and roll away when a blast pushes them.",
         icon: ICON.steps,
       },
       {
@@ -149,34 +149,31 @@ export const games: Game[] = [
       },
       {
         title: "Pirate, Frost and Gatsby skins",
-        body: "Dress the board as a pirate deck, a frosty winter table or a Gatsby salon of marble and jade. Every skin brings its own explosions and sounds, and you can try each one free for a level.",
+        body: "Dress the board as a pirate deck, a frosty winter table or a Gatsby salon of marble and jade. Every skin brings its own explosions and sounds, and you can try each one free for a level. For Christmas, the Gingerbread skin is free for everyone.",
         icon: ICON.palette,
       },
     ],
     icon: CbIcon,
     hero: [
       {
-        src: CbChainPirate,
-        alt: "Chess Bang: a chain reaction on the Pirate skin",
+        src: CbChain,
+        alt: "Chess Bang: one BANG clears the whole board",
       },
       {
-        src: CbChainFrost,
-        alt: "Chess Bang: a chain reaction on the Frost skin",
+        src: CbSnowball,
+        alt: "Chess Bang: a blast sends a snowball rolling",
       },
     ],
     gallery: [
-      { src: CbHome, alt: "Chess Bang home screen" },
-      { src: CbBoard, alt: "Chess Bang level board on the Classic skin" },
-      {
-        src: CbChainPirate,
-        alt: "Chess Bang chain reaction on the Pirate skin",
-      },
+      { src: CbHome, alt: "Chess Bang: one move, then BANG" },
+      { src: CbBoard, alt: "Chess Bang: every piece blasts its own way" },
+      { src: CbChain, alt: "Chess Bang: one BANG, whole board" },
       {
         src: CbSkins,
-        alt: "Chess Bang skin picker: Classic, Pirate, Frost and Gatsby",
+        alt: "Chess Bang skins: Classic, Gingerbread, Pirate, Frost and Gatsby",
       },
-      { src: CbChainFrost, alt: "Chess Bang chain reaction on the Frost skin" },
-      { src: CbChallenges, alt: "Chess Bang challenge modes" },
+      { src: CbSnowball, alt: "Chess Bang: snowballs roll in the Snowfall chapter" },
+      { src: CbChallenges, alt: "Chess Bang: Rush, Siege and more challenges" },
     ],
     links: [
       {
@@ -237,19 +234,19 @@ export const games: Game[] = [
     ],
     icon: MeIcon,
     hero: [
-      { src: MeBoard, alt: "The Mystical East: a level board" },
-      { src: MeNight, alt: "The Mystical East: Night Ink palette" },
+      { src: MeBlast, alt: "The Mystical East: each blast moves like its piece" },
+      { src: MeChain, alt: "The Mystical East: one BANG on the Night Ink palette" },
     ],
-    glow: [MeBoard, MeIcon],
+    glow: [MeBlast, MeIcon],
     gallery: [
-      { src: MeHome, alt: "The Mystical East home screen" },
-      { src: MeJourney, alt: "The Mystical East journey map" },
-      { src: MeBoard, alt: "The Mystical East level board" },
-      { src: MeChain, alt: "The Mystical East chain reaction" },
-      { src: MeSolved, alt: "The Mystical East solved board" },
-      { src: MeRegion, alt: "The Mystical East region view" },
-      { src: MeNight, alt: "The Mystical East Night Ink palette" },
-      { src: MeLantern, alt: "The Mystical East Lantern Path" },
+      { src: MeHome, alt: "The Mystical East: every piece is a bomb" },
+      { src: MeBlast, alt: "The Mystical East: each blast moves like its piece" },
+      { src: MeChain, alt: "The Mystical East: one BANG, the whole board answers" },
+      { src: MeSeal, alt: "The Mystical East: clear the board in one BANG" },
+      { src: MeMirror, alt: "The Mystical East: bronze mirrors turn the blast" },
+      { src: MeSets, alt: "The Mystical East: pieces in wood, porcelain and silk" },
+      { src: MeBlossom, alt: "The Mystical East: every perfect line blossoms" },
+      { src: MeLantern, alt: "The Mystical East: an endless path of lanterns" },
     ],
     links: [
       {
