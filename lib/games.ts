@@ -25,11 +25,13 @@ import MeTrailerPoster from "@/public/images/games/mystical-east/trailer-poster.
 
 import RdIcon from "@/public/images/games/ring-a-ding/icon.png";
 import RdNotes from "@/public/images/games/ring-a-ding/1_notes.webp";
-import RdDawn from "@/public/images/games/ring-a-ding/2_dawn.webp";
-import RdBand from "@/public/images/games/ring-a-ding/3_band.webp";
-import RdInstruments from "@/public/images/games/ring-a-ding/4_instruments.webp";
-import RdSongs from "@/public/images/games/ring-a-ding/5_songs.webp";
-import RdHome from "@/public/images/games/ring-a-ding/6_home.webp";
+import RdEnsemble from "@/public/images/games/ring-a-ding/2_ensemble.webp";
+import RdPartWon from "@/public/images/games/ring-a-ding/3_part_won.webp";
+import RdDawn from "@/public/images/games/ring-a-ding/4_dawn.webp";
+import RdDrums from "@/public/images/games/ring-a-ding/5_drums.webp";
+import RdInstruments from "@/public/images/games/ring-a-ding/6_instruments.webp";
+import RdSongs from "@/public/images/games/ring-a-ding/7_songs.webp";
+import RdHome from "@/public/images/games/ring-a-ding/8_home.webp";
 
 export type Shot = { src: StaticImageData; alt: string };
 export type Feature = { title: string; body: string; icon: string };
@@ -312,17 +314,19 @@ export const games: Game[] = [
     ],
     icon: RdIcon,
     hero: [
-      { src: RdNotes, alt: "Ring-a-Ding: playing Ode to Joy on piano" },
-      { src: RdBand, alt: "Ring-a-Ding: a carol with the band playing along" },
+      { src: RdNotes, alt: "Ring-a-Ding: tap as the needle meets each note" },
+      { src: RdEnsemble, alt: "Ring-a-Ding: play the melody, the band joins in" },
     ],
-    glow: [RdBand, RdIcon],
+    glow: [RdEnsemble, RdIcon],
     gallery: [
-      { src: RdHome, alt: "Ring-a-Ding home screen" },
-      { src: RdNotes, alt: "Ring-a-Ding: playing a song on piano" },
-      { src: RdDawn, alt: "Ring-a-Ding: Canon in D on flute" },
-      { src: RdBand, alt: "Ring-a-Ding: playing with the band" },
-      { src: RdInstruments, alt: "Ring-a-Ding instrument picker" },
-      { src: RdSongs, alt: "Ring-a-Ding song list" },
+      { src: RdNotes, alt: "Ring-a-Ding: tap as the needle meets each note" },
+      { src: RdEnsemble, alt: "Ring-a-Ding: play the melody, the band joins in" },
+      { src: RdPartWon, alt: "Ring-a-Ding: a star for every part you play" },
+      { src: RdDawn, alt: "Ring-a-Ding: each song plays from dusk to dawn" },
+      { src: RdDrums, alt: "Ring-a-Ding: keep the beat on the drums" },
+      { src: RdInstruments, alt: "Ring-a-Ding: piano, flute, harp, bells and more" },
+      { src: RdSongs, alt: "Ring-a-Ding: classics, carols and folk songs" },
+      { src: RdHome, alt: "Ring-a-Ding: relax and tap the melody" },
     ],
     links: [
       {
