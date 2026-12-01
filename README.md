@@ -26,7 +26,7 @@ deploy workflow rebuilds daily (`lib/store-status.ts`). A game marked
 `hiddenUntilLive` (for a game still in review) stays off the whole site
 until every store lists it. Ring-a-Ding is on Google Play; its App Store
 button appears on its own once Apple lists it. Moonswing (landscape
-screenshots, `landscape: true`) is in review and stays hidden until both
+screenshots, `landscape: true`: one centered wide hero shot) is in review and stays hidden until both
 stores list it. Preview hidden games locally with
 `PREVIEW_ALL_GAMES=1 pnpm dev`.
 

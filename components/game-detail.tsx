@@ -80,11 +80,13 @@ export default function GameDetail({
             </div>
 
             {game.landscape ? (
-              <WideShots
-                shots={game.hero}
-                priority
-                className="animate-rise-sm mx-auto max-w-[600px] [animation-delay:120ms]"
-              />
+              <div className="animate-rise-sm [animation-delay:120ms]">
+                <WideShots
+                  shots={game.hero}
+                  priority
+                  className="max-w-[580px]"
+                />
+              </div>
             ) : (
               <div className="animate-rise-sm flex items-end justify-center gap-4 [animation-delay:120ms] sm:gap-8">
                 {game.hero.map((shot, i) => (

@@ -74,7 +74,7 @@ export default async function Games() {
                       <WideShots
                         shots={game.hero.map((s) => ({ ...s, alt: "" }))}
                         float={false}
-                        className="mx-auto max-w-[460px] transition duration-500 ease-out group-hover:-translate-y-2"
+                        className="max-w-[520px] transition duration-500 ease-out group-hover:-translate-y-2"
                       />
                     </div>
                   ) : (
