@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { listedGames } from "@/lib/store-status";
-import WideShots from "@/components/wide-shots";
 
 /* One tile per game, laid out like Apple's product tiles: name, one line,
    a single pill, and the screenshots shown whole at the bottom. All tiles
@@ -70,12 +69,17 @@ export default async function Games() {
                   <span className="btn-sm btn-primary mt-6">Learn more</span>
 
                   {game.landscape ? (
-                    <div className="mt-auto w-full pt-10">
-                      <WideShots
-                        shots={game.hero.map((s) => ({ ...s, alt: "" }))}
-                        float={false}
-                        className="max-w-[520px] transition duration-500 ease-out group-hover:-translate-y-2"
-                      />
+                    // Wide shots stacked, sized so the pair stands as tall as
+                    // the portrait pairs in the other tiles.
+                    <div className="mt-auto flex w-full flex-col items-center gap-3 pt-10 sm:gap-4">
+                      {game.hero.map((shot) => (
+                        <Image
+                          key={shot.alt}
+                          src={shot.src}
+                          alt=""
+                          className="w-[70%] max-w-[320px] rounded-[16px] shadow-[0_0_0_0.5px_rgba(0,0,0,0.08),0_16px_40px_-16px_rgba(0,0,0,0.3)] transition duration-500 ease-out group-hover:-translate-y-2"
+                        />
+                      ))}
                     </div>
                   ) : (
                     <div className="mt-auto flex w-full items-end justify-center gap-3 pt-10 sm:gap-4">
