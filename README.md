@@ -14,6 +14,7 @@ on the free [Cruip "Simple Light"](https://simple.cruip.com/) landing template.
 | https://ziginity.github.io/chess-bang/ | `app/(default)/chess-bang/page.tsx` |
 | https://ziginity.github.io/mystical-east/ | `app/(default)/mystical-east/page.tsx` |
 | https://ziginity.github.io/ring-a-ding/ | `app/(default)/ring-a-ding/page.tsx` |
+| https://ziginity.github.io/moonswing/ | `app/(default)/moonswing/page.tsx` |
 | https://ziginity.github.io/privacy-policy/ | `app/(default)/privacy-policy/page.tsx` |
 | https://ziginity.github.io/term-of-use/ | `app/(default)/term-of-use/page.tsx` |
 
@@ -24,7 +25,9 @@ Store buttons appear only once a listing is live, checked at build time; the
 deploy workflow rebuilds daily (`lib/store-status.ts`). A game marked
 `hiddenUntilLive` (for a game still in review) stays off the whole site
 until every store lists it. Ring-a-Ding is on Google Play; its App Store
-button appears on its own once Apple lists it. Preview it locally with
+button appears on its own once Apple lists it. Moonswing (landscape
+screenshots, `landscape: true`) is in review and stays hidden until both
+stores list it. Preview hidden games locally with
 `PREVIEW_ALL_GAMES=1 pnpm dev`.
 
 ## Development

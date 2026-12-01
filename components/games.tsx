@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { listedGames } from "@/lib/store-status";
+import WideShots from "@/components/wide-shots";
 
 /* One tile per game, laid out like Apple's product tiles: name, one line,
    a single pill, and the screenshots shown whole at the bottom. All tiles
@@ -10,6 +11,12 @@ export default async function Games() {
   const list = await listedGames();
   // Just the two Chess Bang games while any other game is hidden.
   const chessOnly = list.length === 2;
+  const has = (slug: string) => list.some((g) => g.slug === slug);
+  const lines = [
+    "Chess pieces that are bombs.",
+    has("ring-a-ding") && "A ring where every tap is a note.",
+    has("moonswing") && "A Moon you swing like a wrecking ball.",
+  ].filter(Boolean);
 
   return (
     <section id="games" className="scroll-mt-24">
@@ -25,13 +32,14 @@ export default async function Games() {
             <p className="mt-4 text-lg leading-relaxed text-fg/60 md:text-xl">
               {chessOnly
                 ? "Both games turn chess pieces into bombs. Same rule, two completely different moods."
-                : "Chess pieces that are bombs. A ring where every tap is a note. Small games, each built around one idea."}
+                : `${lines.join(" ")} Small games, each built around one idea.`}
             </p>
           </div>
 
           <div
             className={`grid gap-4 lg:gap-5 ${
-              list.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2"
+              // 3 → one row of three; 2 or 4 → rows of two.
+              list.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"
             }`}
           >
             {list.map((game, i) => (
@@ -61,16 +69,26 @@ export default async function Games() {
                   </p>
                   <span className="btn-sm btn-primary mt-6">Learn more</span>
 
-                  <div className="mt-auto flex w-full items-end justify-center gap-3 pt-10 sm:gap-4">
-                    {game.hero.map((shot) => (
-                      <Image
-                        key={shot.alt}
-                        src={shot.src}
-                        alt=""
-                        className="w-[44%] max-w-[200px] rounded-[16px] shadow-[0_0_0_0.5px_rgba(0,0,0,0.08),0_16px_40px_-16px_rgba(0,0,0,0.3)] transition duration-500 ease-out group-hover:-translate-y-2"
+                  {game.landscape ? (
+                    <div className="mt-auto w-full pt-10">
+                      <WideShots
+                        shots={game.hero.map((s) => ({ ...s, alt: "" }))}
+                        float={false}
+                        className="mx-auto max-w-[460px] transition duration-500 ease-out group-hover:-translate-y-2"
                       />
-                    ))}
-                  </div>
+                    </div>
+                  ) : (
+                    <div className="mt-auto flex w-full items-end justify-center gap-3 pt-10 sm:gap-4">
+                      {game.hero.map((shot) => (
+                        <Image
+                          key={shot.alt}
+                          src={shot.src}
+                          alt=""
+                          className="w-[44%] max-w-[200px] rounded-[16px] shadow-[0_0_0_0.5px_rgba(0,0,0,0.08),0_16px_40px_-16px_rgba(0,0,0,0.3)] transition duration-500 ease-out group-hover:-translate-y-2"
+                        />
+                      ))}
+                    </div>
+                  )}
                 </div>
               </Link>
             ))}

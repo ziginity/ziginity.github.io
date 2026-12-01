@@ -33,6 +33,15 @@ import RdInstruments from "@/public/images/games/ring-a-ding/6_instruments.webp"
 import RdSongs from "@/public/images/games/ring-a-ding/7_songs.webp";
 import RdHome from "@/public/images/games/ring-a-ding/8_home.webp";
 
+import MsIcon from "@/public/images/games/moonswing/icon.png";
+import MsSupermoon from "@/public/images/games/moonswing/01_supermoon.webp";
+import MsSaturn from "@/public/images/games/moonswing/02_saturn_swing.webp";
+import MsJupiter from "@/public/images/games/moonswing/03_jupiter_giant.webp";
+import MsMercury from "@/public/images/games/moonswing/04_mercury_flare.webp";
+import MsNeptune from "@/public/images/games/moonswing/05_neptune_eye.webp";
+import MsStarMap from "@/public/images/games/moonswing/06_star_map.webp";
+import MsShare from "@/public/images/games/moonswing/share.jpg";
+
 export type Shot = { src: StaticImageData; alt: string };
 export type Feature = { title: string; body: string; icon: string };
 export type StoreLink = {
@@ -68,6 +77,12 @@ export type Game = {
   /** Leave the game off the whole site until every store link is live
    *  (see lib/store-status.ts). For a game still in review. */
   hiddenUntilLive?: boolean;
+  /** Screenshots are landscape (16:9): heroes and the gallery lay them out
+   *  wide instead of as phone-shaped cards. */
+  landscape?: boolean;
+  /** Wide link-preview image (e.g. the store feature graphic); else the
+   *  trailer poster, else the icon. */
+  share?: StaticImageData;
   /** schema.org applicationSubCategory; defaults to "Puzzle". */
   genre?: string;
   /** YouTube video; `vertical` for a 9:16 Short. */
@@ -97,6 +112,11 @@ const ICON = {
   headphones:
     "M2.5 11V8a5.5 5.5 0 0 1 11 0v3M2.5 10h2v4h-2zM11.5 10h2v4h-2z",
   tap: "M6 14V5.5a1.25 1.25 0 0 1 2.5 0V9l3.5.6c.8.1 1.3.9 1.1 1.7L12.3 14M3 4.5a4 4 0 0 1 8.5 0",
+  orbit:
+    "M5.5 10.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5ZM7.6 6.6l3.3-2.2M13.5 3.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z",
+  moon: "M13 9.5A5.5 5.5 0 1 1 6.5 3a4.5 4.5 0 0 0 6.5 6.5Z",
+  shield: "M8 1.5 13.5 3.5v4c0 3.5-2.4 6-5.5 7-3.1-1-5.5-3.5-5.5-7v-4Z",
+  waves: "M1.5 5.5c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0 3-1.5 4 0M1.5 10.5c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0 3-1.5 4 0",
 } as const;
 
 export const games: Game[] = [
@@ -341,6 +361,85 @@ export const games: Game[] = [
     ],
     genre: "Music",
   },
+  {
+    slug: "moonswing",
+    name: "Moonswing: Relight the Sun",
+    shortName: "Moonswing",
+    tag: "Arcade action",
+    subtitle: "Swing the Moon, smash a fleet",
+    short:
+      "You are Earth, and your only weapon is the Moon on its tether. Swing it and smash a corrupted fleet.",
+    intro: [
+      "The Sun has been stolen and a corrupted fleet holds the planets. You are Earth, and your only weapon is the Moon on its tether.",
+      "Steer Earth with one finger, swing the Moon in wide arcs and smash every ship in reach. An original arcade action game, playable offline.",
+    ],
+    stats: [
+      { value: "8", label: "Worlds to relight" },
+      { value: "4", label: "Power-ups" },
+      { value: "3", label: "Ways to play" },
+      { value: "1", label: "Finger to steer" },
+    ],
+    features: [
+      {
+        title: "Steer. Swing. Smash.",
+        body: "Drag to move Earth; the Moon follows on its tether and gathers speed. Hit at full speed for a Smash: wrecks fly off and knock out the ships behind them in long chains.",
+        icon: ICON.orbit,
+      },
+      {
+        title: "Unleash the Supermoon",
+        body: "Flick to fling the Moon, then fill the ring: the Moon swells five times, time slows and every touch Smashes. Catch Crescent Blades, Moonquake, Heart and Slow Time on the way.",
+        icon: ICON.moon,
+      },
+      {
+        title: "A campaign across the Solar System",
+        body: "Eight worlds to relight, from Earth orbit past Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune and Pluto, then the prison of the Sun.",
+        icon: ICON.mountains,
+      },
+      {
+        title: "Every world fights back",
+        body: "Each world has its own hazard, its own livery on the enemy fleet and its own boss, with signature attacks and phase breaks.",
+        icon: ICON.shield,
+      },
+      {
+        title: "Bot Arena and Boss Rush",
+        body: "Survive endless waves in the Bot Arena, level up and draft new powers, or face every boss you have beaten back to back.",
+        icon: ICON.waves,
+      },
+      {
+        title: "Medals, trails and records",
+        body: "Earn medals, evolve your Moon and unlock new Moon trails. Beat your personal records and share a score card with friends.",
+        icon: ICON.star,
+      },
+    ],
+    icon: MsIcon,
+    hero: [
+      { src: MsSupermoon, alt: "Moonswing: swell the Moon, smash the fleet" },
+      { src: MsJupiter, alt: "Moonswing: giant planet bosses" },
+    ],
+    gallery: [
+      { src: MsSupermoon, alt: "Moonswing: swell the Moon, smash the fleet" },
+      { src: MsSaturn, alt: "Moonswing: steer Earth, swing the Moon" },
+      { src: MsJupiter, alt: "Moonswing: giant planet bosses" },
+      { src: MsMercury, alt: "Moonswing: every world fights back" },
+      { src: MsNeptune, alt: "Moonswing: strike when the eye opens" },
+      { src: MsStarMap, alt: "Moonswing: eight worlds, then the prison of the Sun" },
+    ],
+    links: [
+      {
+        label: "App Store",
+        href: "https://apps.apple.com/us/app/moonswing-relight-the-sun",
+        bundleId: "com.ziginity.moonswing",
+      },
+      {
+        label: "Google Play",
+        href: "https://play.google.com/store/apps/details?id=com.ziginity.moonswing",
+      },
+    ],
+    hiddenUntilLive: true,
+    landscape: true,
+    share: MsShare,
+    genre: "Arcade",
+  },
 ];
 
 export function getGame(slug: string): Game {
@@ -364,7 +463,8 @@ export function appStoreId(game: Game): string | undefined {
  */
 export function gameMetadata(game: Game): Metadata {
   // A tall Short poster makes a poor wide link preview; use the icon instead.
-  const poster = game.trailer?.vertical ? undefined : game.trailer?.poster;
+  const poster =
+    game.share ?? (game.trailer?.vertical ? undefined : game.trailer?.poster);
   const appId = appStoreId(game);
   return {
     title: game.name,

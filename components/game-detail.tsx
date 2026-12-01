@@ -8,6 +8,7 @@ import Gallery from "@/components/gallery";
 import ShotCard from "@/components/shot-card";
 import StoreLinks from "@/components/store-links";
 import Trailer from "@/components/trailer";
+import WideShots from "@/components/wide-shots";
 
 export default function GameDetail({
   game,
@@ -29,7 +30,7 @@ export default function GameDetail({
       <section className="relative overflow-hidden">
         <ArtGlow
           images={game.glow ?? game.hero.map((s) => s.src)}
-          className="left-1/2 top-[42rem] h-[28rem] w-[min(40rem,110%)] -translate-x-1/2 lg:left-auto lg:right-[4%] lg:top-16 lg:translate-x-0"
+          className={`left-1/2 ${game.landscape ? "top-[34rem]" : "top-[42rem]"} h-[28rem] w-[min(40rem,110%)] -translate-x-1/2 lg:left-auto lg:right-[4%] lg:top-16 lg:translate-x-0`}
         />
 
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -78,21 +79,29 @@ export default function GameDetail({
               <StoreLinks links={game.links} className="mt-8" />
             </div>
 
-            <div className="animate-rise-sm flex items-end justify-center gap-4 [animation-delay:120ms] sm:gap-8">
-              {game.hero.map((shot, i) => (
-                <ShotCard
-                  key={shot.alt}
-                  src={shot.src}
-                  alt={shot.alt}
-                  priority
-                  className={
-                    i === 0
-                      ? "w-[44%] max-w-[230px] animate-float-slow"
-                      : "w-[44%] max-w-[230px] -translate-y-4 animate-float"
-                  }
-                />
-              ))}
-            </div>
+            {game.landscape ? (
+              <WideShots
+                shots={game.hero}
+                priority
+                className="animate-rise-sm mx-auto max-w-[600px] [animation-delay:120ms]"
+              />
+            ) : (
+              <div className="animate-rise-sm flex items-end justify-center gap-4 [animation-delay:120ms] sm:gap-8">
+                {game.hero.map((shot, i) => (
+                  <ShotCard
+                    key={shot.alt}
+                    src={shot.src}
+                    alt={shot.alt}
+                    priority
+                    className={
+                      i === 0
+                        ? "w-[44%] max-w-[230px] animate-float-slow"
+                        : "w-[44%] max-w-[230px] -translate-y-4 animate-float"
+                    }
+                  />
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Stats strip */}
@@ -179,7 +188,7 @@ export default function GameDetail({
                 Click any shot to enlarge it.
               </p>
             </div>
-            <Gallery shots={game.gallery} />
+            <Gallery shots={game.gallery} landscape={game.landscape} />
           </div>
         </div>
       </section>

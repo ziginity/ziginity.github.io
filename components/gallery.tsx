@@ -12,7 +12,14 @@ import type { Shot } from "@/lib/games";
  * screens a horizontal swipe moves between shots. Focus
  * returns to the shot that opened it. Background scroll is locked while open.
  */
-export default function Gallery({ shots }: { shots: Shot[] }) {
+export default function Gallery({
+  shots,
+  landscape = false,
+}: {
+  shots: Shot[];
+  /** 16:9 shots: two to a row, and a wider lightbox. */
+  landscape?: boolean;
+}) {
   const [index, setIndex] = useState<number | null>(null);
   const open = index !== null;
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -69,15 +76,17 @@ export default function Gallery({ shots }: { shots: Shot[] }) {
   return (
     <>
       <div
-        className={`grid grid-cols-2 gap-3 sm:gap-4 ${
-          // Pick the column count that fills the last row (6 → 3, 8 → 4).
-          shots.length % 4 === 0 ? "md:grid-cols-4" : "md:grid-cols-3"
+        className={`grid gap-3 sm:gap-4 ${
+          landscape
+            ? "sm:grid-cols-2"
+            : // Pick the column count that fills the last row (6 → 3, 8 → 4).
+              `grid-cols-2 ${shots.length % 4 === 0 ? "md:grid-cols-4" : "md:grid-cols-3"}`
         }`}
       >
         {shots.map((shot, i) => (
           // AOS sits on a wrapper: its unlayered CSS would otherwise override
           // the button's hover transition.
-          <div key={shot.alt} data-aos="fade-up" data-aos-delay={(i % 3) * 60}>
+          <div key={shot.alt} data-aos="fade-up" data-aos-delay={(i % (landscape ? 2 : 3)) * 60}>
             <button
               type="button"
               onClick={() => setIndex(i)}
@@ -204,7 +213,7 @@ export default function Gallery({ shots }: { shots: Shot[] }) {
           </button>
 
           <figure
-            className="max-h-full w-full max-w-3xl"
+            className={`max-h-full w-full ${landscape ? "max-w-6xl" : "max-w-3xl"}`}
             onClick={(e) => e.stopPropagation()}
           >
             <Image
