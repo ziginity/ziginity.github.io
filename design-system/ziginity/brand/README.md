@@ -44,6 +44,8 @@ circle-safe avatars and square app icons):
 | `ziginity-avatar-duotone.png` | 1024×1024 dark two-tone avatar (cyan spear-Z + white orbital arcs) | `ziginity-avatar-duotone.svg` |
 | `ziginity-mark-transparent.png` | 1024×1024 transparent Orbital Cyan mark for overlays & watermarks | `ziginity-mark-transparent.svg` |
 | `ziginity-yt-banner.png` | 2560×1440 YouTube banner; logo and tagline sit in the 1546×423 all-devices area | `ziginity-yt-banner.html` |
+| `ziginity-play-icon.png` | 512×512 32-bit PNG Google Play Developer icon (≤ 1 MB) | `ziginity-avatar.svg` |
+| `ziginity-play-header.png` | 4096×2304 24-bit PNG (no alpha, ≤ 1 MB) Google Play Developer header image | `ziginity-play-header.html` |
 
 ## Re-rendering
 
@@ -67,4 +69,14 @@ magick /tmp/fav16.png /tmp/fav32.png /tmp/fav48.png ../../../app/favicon.ico
 google-chrome-stable --headless=new --hide-scrollbars --force-device-scale-factor=1 \
   --window-size=2560,1440 --virtual-time-budget=5000 \
   --screenshot=ziginity-yt-banner.png "file://$PWD/ziginity-yt-banner.html"
+
+# 512x512 32-bit PNG Google Play Developer icon
+rsvg-convert -w 512 -h 512 ziginity-avatar.svg -o /tmp/play-icon.png
+magick /tmp/play-icon.png PNG32:ziginity-play-icon.png
+
+# 4096x2304 24-bit PNG (no alpha, <= 1 MB) Google Play Developer header image
+google-chrome-stable --headless=new --hide-scrollbars --force-device-scale-factor=1 \
+  --window-size=4096,2304 --virtual-time-budget=5000 \
+  --screenshot=/tmp/play-header-raw.png "file://$PWD/ziginity-play-header.html"
+magick /tmp/play-header-raw.png -background "#080b0e" -alpha remove -alpha off -strip PNG24:ziginity-play-header.png
 ```
