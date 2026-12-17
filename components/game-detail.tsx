@@ -73,7 +73,7 @@ export default async function GameDetail({ game }: { game: Game }) {
             </div>
 
             <div className="animate-rise mt-9 flex justify-center [animation-delay:200ms]">
-              <StoreLinks links={game.links} className="justify-center" />
+              <StoreLinks links={game.links} demo={game.demo} className="justify-center" />
             </div>
 
             <div className="animate-rise-sm mt-14 [animation-delay:260ms] md:mt-16">

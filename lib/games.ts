@@ -91,6 +91,9 @@ export type Game = {
   gallery: Shot[];
   /** Store listings; only live ones are shown (see lib/store-status.ts). */
   links: StoreLink[];
+  /** Free playable web build (e.g. itch.io), shown as a "Play in browser"
+   *  button beside the store links. */
+  demo?: string;
   /** Leave the game off the whole site until every store link is live
    *  (see lib/store-status.ts). For a game still in review. */
   hiddenUntilLive?: boolean;
@@ -231,6 +234,7 @@ export const games: Game[] = [
         href: "https://play.google.com/store/apps/details?id=com.ziginity.chessbang",
       },
     ],
+    demo: "https://ziginity.itch.io/chess-bang",
     share: CbShare,
     trailer: {
       id: "yy8YlMxCOcg",

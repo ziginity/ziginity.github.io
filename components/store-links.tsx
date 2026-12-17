@@ -14,12 +14,15 @@ const STORES = {
 
 export default function StoreLinks({
   links,
+  demo,
   className = "",
 }: {
   links: StoreLink[];
+  /** Web build to try for free; shown after the store links. */
+  demo?: string;
   className?: string;
 }) {
-  if (links.length === 0) {
+  if (links.length === 0 && !demo) {
     return (
       <p
         className={`inline-flex items-center gap-2 glass rounded-full px-4 py-2.5 text-sm font-medium text-fg/60 ${className}`}
@@ -63,6 +66,30 @@ export default function StoreLinks({
           </a>
         );
       })}
+      {demo && (
+        <a
+          href={demo}
+          target="_blank"
+          rel="noopener"
+          className="group inline-flex h-[54px] items-center gap-3 rounded-full pl-5 pr-6 text-left ring-1 ring-inset ring-fg/15 transition-all duration-200 hover:bg-white/60 hover:ring-fg/25 active:scale-[0.97]"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            className="h-6 w-6 shrink-0 fill-fg/90 transition group-hover:fill-fg"
+            aria-hidden="true"
+          >
+            <path d="M12 1.5a10.5 10.5 0 1 1 0 21 10.5 10.5 0 0 1 0-21Zm-2 6.3v8.4c0 .6.6.9 1.1.6l6.4-4.2a.7.7 0 0 0 0-1.2l-6.4-4.2c-.5-.3-1.1 0-1.1.6Z" />
+          </svg>
+          <span className="leading-none">
+            <span className="mb-1 block text-[11px] tracking-normal text-fg/65">
+              Try it free
+            </span>
+            <span className="block text-[17px] font-semibold text-fg">
+              Play in browser
+            </span>
+          </span>
+        </a>
+      )}
     </div>
   );
 }
