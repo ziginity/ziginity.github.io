@@ -8,14 +8,15 @@ blade across crisp diagonal channels.
 
 ## Color & usage
 
-- **Light web UI** (`components/ui/logo.tsx`): flat monochrome ink
-  (`#1d1d1f` / `currentColor`) alongside clean Inter title-case **Ziginity**,
-  so the game art supplies all color on the site.
+- **Light web UI** (`components/ui/logo.tsx`): **Orbital Cyan** (`#0891b2`)
+  mark alongside clean Inter title-case **Ziginity** in ink (`#1d1d1f`),
+  staying cohesive with the favicon without overpowering the game art.
 - **Favicon, app icon & dark brand assets** (`app/icon.svg`, `app/favicon.ico`,
   `app/apple-icon.png`, `ziginity-avatar`, `ziginity-yt-banner`): flat
-  signature amber **`#f7a41d`** (on transparent for vector favicons, or over a
-  deep charcoal `#0a0a0c`–`#121215` studio canvas for icons, avatars, and
-  banners).
+  **Orbital Cyan** — **`#22d3ee`** over a deep cool obsidian
+  (`#080b0e`–`#13232a`) studio canvas for icons, avatars, and banners, and
+  **`#0891b2`** on light browser tabs (adaptive via `prefers-color-scheme` in
+  `app/icon.svg`).
 
 ## Master geometry
 
@@ -34,18 +35,24 @@ circle-safe avatars and square app icons):
 
 | File | Use | Source |
 |---|---|---|
-| `components/ui/logo.tsx` | Site header/footer monochrome mark + Inter wordmark | inline SVG |
-| `app/icon.svg` | Vector browser favicon (amber `#f7a41d`) | standalone SVG |
+| `components/ui/logo.tsx` | Site header/footer Orbital Cyan (`#0891b2`) mark + Inter wordmark | inline SVG |
+| `app/icon.svg` | Vector browser favicon (Orbital Cyan `#0891b2` / `#22d3ee`) | standalone SVG |
 | `app/favicon.ico` | Multi-size (16/32/48px) ICO favicon | `app/icon.svg` |
-| `app/apple-icon.png` | 180×180 iOS touch icon on dark charcoal | `ziginity-avatar.svg` |
-| `ziginity-avatar.png` | 1024×1024 social avatar (YouTube, TikTok); safe for circle crops | `ziginity-avatar.svg` |
+| `app/apple-icon.png` | 180×180 iOS touch icon on deep obsidian | `ziginity-avatar.svg` |
+| `ziginity-avatar.png` | 1024×1024 dark social avatar (YouTube, TikTok); safe for circle crops | `ziginity-avatar.svg` |
+| `ziginity-avatar-light.png` | 1024×1024 light social avatar (`#0891b2` on soft studio white) | `ziginity-avatar-light.svg` |
+| `ziginity-avatar-duotone.png` | 1024×1024 dark two-tone avatar (cyan spear-Z + white orbital arcs) | `ziginity-avatar-duotone.svg` |
+| `ziginity-mark-transparent.png` | 1024×1024 transparent Orbital Cyan mark for overlays & watermarks | `ziginity-mark-transparent.svg` |
 | `ziginity-yt-banner.png` | 2560×1440 YouTube banner; logo and tagline sit in the 1546×423 all-devices area | `ziginity-yt-banner.html` |
 
 ## Re-rendering
 
 ```sh
-# 1024x1024 social avatar
+# 1024x1024 social avatars & transparent mark
 rsvg-convert -w 1024 -h 1024 ziginity-avatar.svg -o ziginity-avatar.png
+rsvg-convert -w 1024 -h 1024 ziginity-avatar-light.svg -o ziginity-avatar-light.png
+rsvg-convert -w 1024 -h 1024 ziginity-avatar-duotone.svg -o ziginity-avatar-duotone.png
+rsvg-convert -w 1024 -h 1024 ziginity-mark-transparent.svg -o ziginity-mark-transparent.png
 
 # 180x180 Apple touch icon
 rsvg-convert -w 180 -h 180 ziginity-avatar.svg -o ../../../app/apple-icon.png
