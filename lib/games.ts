@@ -55,6 +55,7 @@ import HmSongs from "@/public/images/apps/hello-melodica/6_songs.webp";
 import HmPlay from "@/public/images/apps/hello-melodica/7_play.webp";
 import HmStart from "@/public/images/apps/hello-melodica/8_start.webp";
 import HmShare from "@/public/images/apps/hello-melodica/share.jpg";
+import HmIntroPoster from "@/public/images/apps/hello-melodica/intro-poster.webp";
 
 export type Shot = { src: StaticImageData; alt: string };
 export type Feature = { title: string; body: string; icon: string };
@@ -558,6 +559,11 @@ export const games: Game[] = [
     landscape: true,
     share: HmShare,
     genre: "Music",
+    trailer: {
+      id: "eYGJth86zfw",
+      poster: HmIntroPoster,
+      heading: "What is Hello Melodica?",
+    },
   },
 ];
 
