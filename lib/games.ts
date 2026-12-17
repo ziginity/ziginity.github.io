@@ -4,13 +4,14 @@ import type { StaticImageData } from "next/image";
 import { SITE_URL } from "@/lib/site";
 
 import CbIcon from "@/public/images/games/chess-bang/icon.png";
-import CbHome from "@/public/images/games/chess-bang/1_home.webp";
+import CbChain from "@/public/images/games/chess-bang/1_chain.webp";
 import CbBoard from "@/public/images/games/chess-bang/2_board.webp";
-import CbChain from "@/public/images/games/chess-bang/3_chain.webp";
+import CbSnowfall from "@/public/images/games/chess-bang/3_snowfall.webp";
 import CbSkins from "@/public/images/games/chess-bang/4_skins.webp";
-import CbSnowball from "@/public/images/games/chess-bang/5_chain.webp";
-import CbChallenges from "@/public/images/games/chess-bang/6_challenges.webp";
-import CbTrailerPoster from "@/public/images/games/chess-bang/trailer-poster.webp";
+import CbModes from "@/public/images/games/chess-bang/5_modes.webp";
+import CbHome from "@/public/images/games/chess-bang/6_home.webp";
+import CbShare from "@/public/images/games/chess-bang/share.jpg";
+import CbIntroPoster from "@/public/images/games/chess-bang/intro-poster.webp";
 
 import MeIcon from "@/public/images/games/mystical-east/icon.png";
 import MeHome from "@/public/images/games/mystical-east/1_home.webp";
@@ -32,6 +33,7 @@ import RdDrums from "@/public/images/games/ring-a-ding/5_drums.webp";
 import RdInstruments from "@/public/images/games/ring-a-ding/6_instruments.webp";
 import RdSongs from "@/public/images/games/ring-a-ding/7_songs.webp";
 import RdHome from "@/public/images/games/ring-a-ding/8_home.webp";
+import RdIntroPoster from "@/public/images/games/ring-a-ding/intro-poster.webp";
 
 import MsIcon from "@/public/images/games/moonswing/icon.png";
 import MsSupermoon from "@/public/images/games/moonswing/01_supermoon.webp";
@@ -41,6 +43,18 @@ import MsMercury from "@/public/images/games/moonswing/04_mercury_flare.webp";
 import MsNeptune from "@/public/images/games/moonswing/05_neptune_eye.webp";
 import MsStarMap from "@/public/images/games/moonswing/06_star_map.webp";
 import MsShare from "@/public/images/games/moonswing/share.jpg";
+import MsTrailerPoster from "@/public/images/games/moonswing/trailer-poster.webp";
+
+import HmIcon from "@/public/images/apps/hello-melodica/icon.png";
+import HmListen from "@/public/images/apps/hello-melodica/1_listen.webp";
+import HmMarks from "@/public/images/apps/hello-melodica/2_marks.webp";
+import HmResult from "@/public/images/apps/hello-melodica/3_result.webp";
+import HmFixBar from "@/public/images/apps/hello-melodica/4_fix_bar.webp";
+import HmLessons from "@/public/images/apps/hello-melodica/5_lessons.webp";
+import HmSongs from "@/public/images/apps/hello-melodica/6_songs.webp";
+import HmPlay from "@/public/images/apps/hello-melodica/7_play.webp";
+import HmStart from "@/public/images/apps/hello-melodica/8_start.webp";
+import HmShare from "@/public/images/apps/hello-melodica/share.jpg";
 
 export type Shot = { src: StaticImageData; alt: string };
 export type Feature = { title: string; body: string; icon: string };
@@ -56,6 +70,9 @@ export type Stat = { value: string; label: string };
 
 export type Game = {
   slug: string;
+  /** A game (default) or an app; apps get their own section on the home
+   *  page and in the footer. */
+  kind?: "game" | "app";
   name: string;
   /** Short label used in nav / footer / cross-links. */
   shortName: string;
@@ -85,8 +102,14 @@ export type Game = {
   share?: StaticImageData;
   /** schema.org applicationSubCategory; defaults to "Puzzle". */
   genre?: string;
-  /** YouTube video; `vertical` for a 9:16 Short. */
-  trailer?: { id: string; poster: StaticImageData; vertical?: boolean };
+  /** YouTube video; `vertical` for a 9:16 Short. `heading` titles its
+   *  section (default "Trailer", or "See it in play" for a Short). */
+  trailer?: {
+    id: string;
+    poster: StaticImageData;
+    vertical?: boolean;
+    heading?: string;
+  };
 };
 
 /* Feature icons: stroked paths on a 16×16 grid (see game-detail.tsx). */
@@ -116,6 +139,10 @@ const ICON = {
     "M5.5 10.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5ZM7.6 6.6l3.3-2.2M13.5 3.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z",
   moon: "M13 9.5A5.5 5.5 0 1 1 6.5 3a4.5 4.5 0 0 0 6.5 6.5Z",
   shield: "M8 1.5 13.5 3.5v4c0 3.5-2.4 6-5.5 7-3.1-1-5.5-3.5-5.5-7v-4Z",
+  mic: "M8 1.5a2 2 0 0 1 2 2V8a2 2 0 0 1-4 0V3.5a2 2 0 0 1 2-2ZM4 7.5a4 4 0 0 0 8 0M8 11.5v3M5.5 14.5h5",
+  lock: "M4 7.5h8v6.5H4ZM5.5 7.5V5a2.5 2.5 0 0 1 5 0v2.5",
+  repeat: "M2.5 7V6a2.5 2.5 0 0 1 2.5-2.5h8M11 1.5l2 2-2 2M13.5 9v1a2.5 2.5 0 0 1-2.5 2.5H3M5 14.5l-2-2 2-2",
+  book: "M8 3.5C6.5 2.5 4 2 1.5 2.5v10C4 12 6.5 12.5 8 13.5c1.5-1 4-1.5 6.5-1v-10C12 2 9.5 2.5 8 3.5Zm0 0v10",
   waves: "M1.5 5.5c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0 3-1.5 4 0M1.5 10.5c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0 3-1.5 4 0",
 } as const;
 
@@ -129,8 +156,8 @@ export const games: Game[] = [
     short:
       "Every chess piece is a bomb. Place them, fire one BANG, and watch the chain clear the board.",
     intro: [
-      "A chess puzzle game with a twist: every piece is a bomb, and its blast follows how that piece moves. Place your bombs, fire one BANG and clear the board in a single chain reaction.",
-      "A brain teaser for chess fans and logic puzzle lovers, playable offline.",
+      "Every chess piece is a bomb. Set them on the board, press BANG once and watch one blast set off the next until the whole board is clear.",
+      "A chess puzzle game of explosive chain reactions: easy to learn, deeply satisfying to solve, and playable offline.",
     ],
     stats: [
       { value: "160+", label: "Hand-made levels" },
@@ -146,12 +173,12 @@ export const games: Game[] = [
       },
       {
         title: "One BANG per level",
-        body: "Plan the whole chain before you commit. Every wave is computed on the board at the start of that wave, so breaking a crate now opens the line for the next wave.",
+        body: "Choose the bomb that goes first, then fire a single BANG. Plan the whole chain, keep your King safe, and solve with bombs to spare for three stars.",
         icon: ICON.target,
       },
       {
-        title: "Mirrors, prisms, gateways",
-        body: "Mirrors bend rays and swing after every wave. Glass mirrors shatter after one bounce, prisms split a ray in two, gateways carry it across the board.",
+        title: "Mirrors, kegs, snowballs",
+        body: "Mirrors bend rays and swing after every wave. Glass shatters after one bounce, prisms split a ray in two, gateways carry it across the board, and powder kegs explode a beat later.",
         icon: ICON.prism,
       },
       {
@@ -177,25 +204,22 @@ export const games: Game[] = [
     ],
     icon: CbIcon,
     hero: [
-      {
-        src: CbChain,
-        alt: "Chess Bang: one BANG clears the whole board",
-      },
-      {
-        src: CbSnowball,
-        alt: "Chess Bang: a blast sends a snowball rolling",
-      },
+      { src: CbChain, alt: "Chess Bang: every piece is a bomb" },
+      { src: CbBoard, alt: "Chess Bang: place your pieces, then BANG" },
     ],
     gallery: [
-      { src: CbHome, alt: "Chess Bang: one move, then BANG" },
-      { src: CbBoard, alt: "Chess Bang: every piece blasts its own way" },
-      { src: CbChain, alt: "Chess Bang: one BANG, whole board" },
+      { src: CbChain, alt: "Chess Bang: every piece is a bomb" },
+      { src: CbBoard, alt: "Chess Bang: place your pieces, then BANG" },
+      {
+        src: CbSnowfall,
+        alt: "Chess Bang: mirrors, kegs, snowballs and more in 160+ levels",
+      },
       {
         src: CbSkins,
         alt: "Chess Bang skins: Classic, Gingerbread, Pirate, Frost and Gatsby",
       },
-      { src: CbSnowball, alt: "Chess Bang: snowballs roll in the Snowfall chapter" },
-      { src: CbChallenges, alt: "Chess Bang: Rush, Siege and more challenges" },
+      { src: CbModes, alt: "Chess Bang: Rush, Siege and challenges" },
+      { src: CbHome, alt: "Chess Bang: think at your own pace, plays offline" },
     ],
     links: [
       {
@@ -207,7 +231,12 @@ export const games: Game[] = [
         href: "https://play.google.com/store/apps/details?id=com.ziginity.chessbang",
       },
     ],
-    trailer: { id: "gT8nlJOrQIs", poster: CbTrailerPoster },
+    share: CbShare,
+    trailer: {
+      id: "yy8YlMxCOcg",
+      poster: CbIntroPoster,
+      heading: "What is Chess Bang?",
+    },
   },
   {
     slug: "mystical-east",
@@ -360,6 +389,11 @@ export const games: Game[] = [
       },
     ],
     genre: "Music",
+    trailer: {
+      id: "uAIMC140ElM",
+      poster: RdIntroPoster,
+      heading: "How to play",
+    },
   },
   {
     slug: "moonswing",
@@ -435,10 +469,92 @@ export const games: Game[] = [
         href: "https://play.google.com/store/apps/details?id=com.ziginity.moonswing",
       },
     ],
-    hiddenUntilLive: true,
     landscape: true,
     share: MsShare,
     genre: "Arcade",
+    trailer: { id: "8Ylzwb7z_hA", poster: MsTrailerPoster },
+  },
+  {
+    slug: "hello-melodica",
+    kind: "app",
+    name: "Hello Melodica: Learn to Play",
+    shortName: "Hello Melodica",
+    tag: "Music lessons",
+    subtitle: "Melodica lessons that listen",
+    short:
+      "Play your real melodica. The app listens through the microphone, marks every note and tells you the one thing to fix.",
+    intro: [
+      "Learn the melodica on your own instrument. Hello Melodica listens through your phone's microphone while you play and marks every note: right, wrong, early, late or missed. Then it tells you the one thing to fix, the way a teacher would.",
+      "For teens and adults starting out, and for anyone coming back to the melodica. What the microphone hears is analysed on your phone, never uploaded or saved.",
+    ],
+    stats: [
+      { value: "29", label: "Free lessons" },
+      { value: "64", label: "Free songs" },
+      { value: "7", label: "Levels" },
+      { value: "7", label: "Languages" },
+    ],
+    features: [
+      {
+        title: "It hears every note",
+        body: "Play a real note and see it marked at once: right, wrong, early, late or missed. Works with 32- and 37-key melodicas.",
+        icon: ICON.mic,
+      },
+      {
+        title: "Start from zero",
+        body: "29 lessons in 4 levels, from your first C to whole songs. Find middle C, number your fingers, hold the melodica and breathe before the first note.",
+        icon: ICON.steps,
+      },
+      {
+        title: "Practise as with a teacher",
+        body: "Learn notes waits until you play the right one. Play along counts you in and gives up to 3 stars. One bar went wrong? That bar alone, slower, until it is clean.",
+        icon: ICON.repeat,
+      },
+      {
+        title: "A songbook of 64 tunes",
+        body: "Public-domain songs, every one free: Happy Birthday, Twinkle Twinkle Little Star, Jingle Bells, Silent Night, Für Elise, Ode to Joy and more.",
+        icon: ICON.book,
+      },
+      {
+        title: "More ways to play",
+        body: "Play by ear, a quick note-reading game, a tuner and a long-tone warm-up. No melodica at hand? Play on the screen keys.",
+        icon: ICON.music,
+      },
+      {
+        title: "Private by design",
+        body: "What the microphone hears is analysed on your phone. Your playing is never uploaded or saved. No account needed.",
+        icon: ICON.lock,
+      },
+    ],
+    icon: HmIcon,
+    hero: [
+      { src: HmListen, alt: "Hello Melodica: play your real melodica" },
+      { src: HmResult, alt: "Hello Melodica: stars, a score and one thing to fix" },
+    ],
+    gallery: [
+      { src: HmListen, alt: "Hello Melodica: play your real melodica" },
+      { src: HmMarks, alt: "Hello Melodica: every note checked as you play" },
+      { src: HmResult, alt: "Hello Melodica: stars, a score and one thing to fix" },
+      { src: HmFixBar, alt: "Hello Melodica: one bar wrong? Practise just that" },
+      { src: HmLessons, alt: "Hello Melodica: lessons from your first C" },
+      { src: HmSongs, alt: "Hello Melodica: a songbook of well-known tunes" },
+      { src: HmPlay, alt: "Hello Melodica: play by ear, read notes, tune up" },
+      { src: HmStart, alt: "Hello Melodica: new to music? Start here" },
+    ],
+    links: [
+      {
+        label: "App Store",
+        href: "https://apps.apple.com/us/app/hello-melodica-learn-to-play",
+        bundleId: "com.ziginity.hellomelodica",
+      },
+      {
+        label: "Google Play",
+        href: "https://play.google.com/store/apps/details?id=com.ziginity.hellomelodica",
+      },
+    ],
+    hiddenUntilLive: true,
+    landscape: true,
+    share: HmShare,
+    genre: "Music",
   },
 ];
 
@@ -496,7 +612,8 @@ export function gameJsonLd(game: Game) {
     url: `${SITE_URL}/${game.slug}/`,
     image: `${SITE_URL}${game.icon.src}`,
     screenshot: game.gallery.map((shot) => `${SITE_URL}${shot.src.src}`),
-    applicationCategory: "GameApplication",
+    applicationCategory:
+      game.kind === "app" ? "EducationalApplication" : "GameApplication",
     applicationSubCategory: game.genre ?? "Puzzle",
     operatingSystem: game.links
       .map((link) => (link.href.includes("apps.apple.com") ? "iOS" : "Android"))

@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 
 import { SITE_URL } from "@/lib/site";
-import SharePoster from "@/public/images/games/chess-bang/trailer-poster.webp";
+import SharePoster from "@/public/images/games/chess-bang/share.jpg";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -15,11 +15,11 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Ziginity — Every game, one twist nobody saw coming",
+    default: "Ziginity — Small games, one big idea each",
     template: "%s — Ziginity",
   },
   description:
-    "Ziginity is an independent game studio. Every game is built around one twist nobody saw coming, like a chess puzzle where every piece is a bomb.",
+    "Ziginity is an independent studio making small, calm games and apps, each built around one idea, like a chess puzzle where every piece is a bomb.",
   // Pages without their own og:title fall back to <title>.
   openGraph: {
     type: "website",

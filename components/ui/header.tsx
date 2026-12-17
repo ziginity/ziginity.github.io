@@ -1,13 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
-
 import Logo from "./logo";
 
 const NAV = "text-[13px] font-medium text-fg/70 transition hover:text-fg";
 
-export default function Header() {
+export default function Header({ showApps = false }: { showApps?: boolean }) {
   // The capsule always floats; it lifts a little more once content passes under it.
   const [scrolled, setScrolled] = useState(false);
 
@@ -29,15 +27,17 @@ export default function Header() {
           <Logo />
 
           <nav className="flex items-center gap-5 sm:gap-7">
-            <a className={`${NAV} hidden sm:inline-flex`} href="/#games">
+            <a className={NAV} href="/#games">
               Games
             </a>
-            <a className={NAV} href="mailto:ziginity@gmail.com">
+            {showApps && (
+              <a className={NAV} href="/#apps">
+                Apps
+              </a>
+            )}
+            <a className="btn-sm btn-primary" href="mailto:ziginity@gmail.com">
               Contact
             </a>
-            <Link href="/chess-bang/" className="btn-sm btn-primary">
-              Download
-            </Link>
           </nav>
         </div>
       </div>

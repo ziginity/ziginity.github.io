@@ -1,8 +1,8 @@
 export const metadata = {
-  title: "Every game, one twist nobody saw coming",
+  title: "Small games, one big idea each",
   alternates: { canonical: "/" },
   description:
-    "Ziginity is an independent game studio. Every game is built around one twist nobody saw coming, like a chess puzzle where every piece is a bomb.",
+    "Ziginity is an independent studio making small, calm games and apps, each built around one idea, like a chess puzzle where every piece is a bomb.",
 };
 
 import Hero from "@/components/hero-home";

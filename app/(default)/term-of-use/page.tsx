@@ -1,7 +1,7 @@
 export const metadata = {
   title: "Terms of Use",
   description:
-    "Terms of Use for the games and website of Ziginity.",
+    "Terms of Use for the games, apps and website of Ziginity.",
   alternates: { canonical: "/term-of-use/" },
 };
 
@@ -23,10 +23,11 @@ export default function TermOfUse() {
 
       <h2 className={H2}>1. Agreement</h2>
       <p className={P}>
-        These Terms of Use govern your use of every game published by Ziginity
-        (&ldquo;we&rdquo;, &ldquo;us&rdquo;) and this website. By downloading or
-        using any of our games, you agree to these Terms. If you do not agree,
-        please do not use them.
+        These Terms of Use govern your use of every game and app published by
+        Ziginity (&ldquo;we&rdquo;, &ldquo;us&rdquo;) and this website. In these
+        Terms, &ldquo;our games&rdquo; includes our apps. By downloading or using
+        any of our games, you agree to these Terms. If you do not agree, please
+        do not use them.
       </p>
 
       <h2 className={H2}>2. License</h2>

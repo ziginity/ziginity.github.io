@@ -11,7 +11,11 @@ export default async function Footer({
 }: {
   border?: boolean;
 }) {
-  const games = await listedGames();
+  const list = await listedGames();
+  const columns = [
+    { title: "Games", items: list.filter((g) => g.kind !== "app") },
+    { title: "Apps", items: list.filter((g) => g.kind === "app") },
+  ].filter((c) => c.items.length > 0);
   return (
     <footer className={border ? "border-t border-fg/10" : ""}>
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -19,24 +23,26 @@ export default async function Footer({
           <div className="max-w-xs">
             <Logo />
             <p className="mt-4 text-sm leading-relaxed text-fg/60">
-              An independent game studio. Every game is built around one
-              twist nobody saw coming.
+              An independent studio making small games and apps, each built
+              around one idea.
             </p>
           </div>
 
           <div className="flex flex-wrap gap-x-12 gap-y-8 text-sm">
-            <div>
-              <p className="eyebrow mb-4">Games</p>
-              <ul className="space-y-2.5">
-                {games.map((game) => (
-                  <li key={game.slug}>
-                    <Link className={LINK} href={`/${game.slug}/`}>
-                      {game.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {columns.map((col) => (
+              <div key={col.title}>
+                <p className="eyebrow mb-4">{col.title}</p>
+                <ul className="space-y-2.5">
+                  {col.items.map((game) => (
+                    <li key={game.slug}>
+                      <Link className={LINK} href={`/${game.slug}/`}>
+                        {game.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
             <div>
               <p className="eyebrow mb-4">About</p>
               <ul className="space-y-2.5">

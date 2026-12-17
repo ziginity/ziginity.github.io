@@ -1,7 +1,7 @@
 export const metadata = {
   title: "Privacy Policy",
   description:
-    "Privacy Policy for the games and website of Ziginity.",
+    "Privacy Policy for the games, apps and website of Ziginity.",
   alternates: { canonical: "/privacy-policy/" },
 };
 
@@ -18,14 +18,14 @@ export default function PrivacyPolicy() {
         Privacy Policy
       </h1>
       <p className="mb-10 text-sm text-fg/65">
-        Effective date: September 25, 2026 · Last updated: November 8, 2026
+        Effective date: September 25, 2026 · Last updated: December 17, 2026
       </p>
 
       <p className={P}>
-        Ziginity (&ldquo;we&rdquo;, &ldquo;us&rdquo;) develops mobile games and
-        this website. This policy applies to every game we publish on the App
-        Store and Google Play, and explains what information is handled when you
-        play them, and by which services. Questions? Contact{" "}
+        Ziginity (&ldquo;we&rdquo;, &ldquo;us&rdquo;) develops mobile games, apps
+        and this website. This policy applies to every game and app we publish
+        on the App Store and Google Play, and explains what information is
+        handled when you use them, and by which services. Questions? Contact{" "}
         <a className={A} href="mailto:ziginity@gmail.com">
           ziginity@gmail.com
         </a>
@@ -55,12 +55,25 @@ export default function PrivacyPolicy() {
           No account or sign-in. We do not ask for your name, email or phone
           number.
         </li>
-        <li>No contacts, photos, files or precise location.</li>
+        <li>
+          No contacts, photos or precise location. A file you choose to import
+          (such as a score in Hello Melodica) is read on your device only.
+        </li>
         <li>
           Game progress, settings and your purchase state are stored on your
           device. We do not operate servers that receive them.
         </li>
       </ul>
+
+      <h2 className={H2}>Microphone — Hello Melodica</h2>
+      <p className={P}>
+        Hello Melodica asks for microphone access so it can hear the notes you
+        play. The sound is analysed on your device, in real time, to mark each
+        note. It is never recorded to our servers, uploaded or shared, and the
+        app has no server that could receive it. You can turn microphone access
+        off at any time in your device settings and play on the screen keys
+        instead.
+      </p>
 
       <h2 className={H2}>Information handled by our service providers</h2>
 
