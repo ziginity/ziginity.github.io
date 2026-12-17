@@ -551,7 +551,6 @@ export const games: Game[] = [
         href: "https://play.google.com/store/apps/details?id=com.ziginity.hellomelodica",
       },
     ],
-    hiddenUntilLive: true,
     landscape: true,
     share: HmShare,
     genre: "Music",
