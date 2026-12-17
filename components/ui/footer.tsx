@@ -2,6 +2,8 @@ import Link from "next/link";
 
 import { listedGames } from "@/lib/store-status";
 
+import { TAGLINE } from "@/lib/site";
+
 import Logo from "./logo";
 
 const LINK = "text-fg/60 transition hover:text-fg";
@@ -23,8 +25,7 @@ export default async function Footer({
           <div className="max-w-xs">
             <Logo />
             <p className="mt-4 text-sm leading-relaxed text-fg/60">
-              An independent studio making small games and apps, each built
-              around one idea.
+              {TAGLINE}
             </p>
           </div>
 

@@ -138,7 +138,7 @@ export default async function Games() {
               line={
                 chessOnly
                   ? "Both games turn chess pieces into bombs. Same rule, two completely different moods."
-                  : `${lines.join(" ")} Each built around one twist.`
+                  : lines.join(" ")
               }
             />
 

@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import ArtGlow from "@/components/art-glow";
 import { BrandMark } from "@/components/ui/logo";
+import { TAGLINE } from "@/lib/site";
 import { listedGames } from "@/lib/store-status";
 
 /*
@@ -12,7 +13,6 @@ import { listedGames } from "@/lib/store-status";
  */
 export default async function HeroHome() {
   const list = await listedGames();
-  const hasApps = list.some((g) => g.kind === "app");
 
   const portrait = list.filter((g) => !g.landscape);
   const center = portrait.find((g) => g.slug === "chess-bang") ?? portrait[0];
@@ -39,13 +39,11 @@ export default async function HeroHome() {
           <BrandMark className="animate-rise mx-auto size-14 text-[#0891b2] md:size-16" />
 
           <h1 className="animate-rise mx-auto mt-8 max-w-3xl text-5xl font-semibold tracking-[-0.03em] text-fg [animation-delay:80ms] md:text-7xl">
-            Small games, one big idea each.
+            Ziginity
           </h1>
 
           <p className="animate-rise mx-auto mt-6 max-w-xl text-lg leading-relaxed text-fg/65 [animation-delay:160ms] md:text-xl">
-            {hasApps
-              ? "Ziginity is an independent studio. Calm games you can play offline, and an app that listens while you learn to play."
-              : "Ziginity is an independent studio. Calm games you can play offline, each built around one twist nobody saw coming."}
+            {TAGLINE}
           </p>
 
           {/* Icon dock: every title, one tap away. */}

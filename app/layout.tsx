@@ -15,11 +15,11 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Ziginity — Small games, one big idea each",
+    default: "Ziginity — Playful apps and games",
     template: "%s — Ziginity",
   },
   description:
-    "Ziginity is an independent studio making small, calm games and apps, each built around one idea, like a chess puzzle where every piece is a bomb.",
+    "Ziginity: A studio crafting playful apps and games — original, surprising, and made with care.",
   // Pages without their own og:title fall back to <title>.
   openGraph: {
     type: "website",
