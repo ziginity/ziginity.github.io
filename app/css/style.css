@@ -1,0 +1,410 @@
+@import "tailwindcss";
+
+/* Additional styles */
+@import "./additional-styles/utility-patterns.css" layer(components);
+@import "./additional-styles/theme.css";
+
+@theme inline {
+  --font-brand: var(--font-sora), var(--font-inter), sans-serif;
+}
+
+@theme {
+  --font-inter: Inter, sans-serif;
+
+  /* Foreground: text, hairlines and tints. Near-black on a white page. */
+  --color-fg: #1d1d1f;
+
+  /* Surfaces, as on Apple's light pages: a soft grey page and pure white
+     cards. No hue: the only color comes from the game art. */
+  --color-ink-950: #f5f5f7;
+  --color-ink-900: #ffffff;
+  --color-ink-850: #fbfbfd;
+  --color-ink-800: #ededf0;
+
+  /* Pure neutral greys (kept for muted text and badge labels). */
+  --color-gray-50: #fafafa;
+  --color-gray-100: #f5f5f5;
+  --color-gray-200: #e5e5e5;
+  --color-gray-300: #d4d4d4;
+  --color-gray-400: #a3a3a3;
+  --color-gray-500: #737373;
+  --color-gray-600: #525252;
+  --color-gray-700: #404040;
+  --color-gray-800: #262626;
+  --color-gray-900: #171717;
+  --color-gray-950: #0a0a0a;
+
+  /* Accent: the ink itself. The scale steps through neutral greys so hover
+     and muted states still have somewhere to go. */
+  --color-accent-50: #fbfbfd;
+  --color-accent-100: #f5f5f7;
+  --color-accent-200: #424245;
+  --color-accent-300: #1d1d1f;
+  --color-accent-400: #1d1d1f;
+  --color-accent-500: #1d1d1f;
+  --color-accent-600: #424245;
+  --color-accent-700: #6e6e73;
+  --color-accent-800: #86868b;
+  --color-accent-900: #d2d2d7;
+
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5715;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5;
+  --text-base--letter-spacing: -0.017em;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.5;
+  --text-lg--letter-spacing: -0.017em;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.5;
+  --text-xl--letter-spacing: -0.017em;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 1.415;
+  --text-2xl--letter-spacing: -0.037em;
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 1.3333;
+  --text-3xl--letter-spacing: -0.037em;
+  --text-4xl: 2.25rem;
+  --text-4xl--line-height: 1.2777;
+  --text-4xl--letter-spacing: -0.037em;
+  --text-5xl: 3rem;
+  --text-5xl--line-height: 1;
+  --text-5xl--letter-spacing: -0.037em;
+  --text-6xl: 4rem;
+  --text-6xl--line-height: 1;
+  --text-6xl--letter-spacing: -0.037em;
+  --text-7xl: 4.5rem;
+  --text-7xl--line-height: 1;
+  --text-7xl--letter-spacing: -0.037em;
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to every element that depends on these defaults.
+*/
+/* Liquid glass, after Apple's material: clear rather than frosted (light
+   blur, boosted saturation, so the color behind shows through), a specular
+   rim that is brightest on the top-left and bottom-right edges, a soft inner
+   glow along the edge where the glass is thickest, and a hairline plus a
+   soft drop shadow so it floats. Use it for the controls layer only (nav,
+   buttons, badges), never for content cards: that's `surface`. */
+@utility glass {
+  border: 0;
+  background-color: rgb(255 255 255 / 0.38);
+  box-shadow:
+    inset 1.5px 1.5px 0.5px -1px rgb(255 255 255 / 0.95),
+    inset -1.5px -1.5px 0.5px -1px rgb(255 255 255 / 0.85),
+    inset 0 0 12px 0 rgb(255 255 255 / 0.5),
+    inset 0 -14px 20px -18px rgb(0 0 0 / 0.1),
+    0 0 0 0.5px rgb(0 0 0 / 0.07),
+    0 8px 24px -8px rgb(0 0 0 / 0.16);
+  -webkit-backdrop-filter: blur(10px) saturate(200%) brightness(1.05);
+  backdrop-filter: blur(10px) saturate(200%) brightness(1.05);
+}
+
+/* Content tile, as on apple.com: flat white, no shadow. It separates from
+   the grey page by contrast alone. */
+@utility surface {
+  background-color: var(--color-ink-900);
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: color-mix(in srgb, var(--color-fg) 10%, transparent);
+  }
+
+  html {
+    background-color: var(--color-ink-950);
+    color-scheme: light;
+    /* Reserve the scrollbar's space so locking scroll (lightbox) never
+       shifts the page sideways. */
+    scrollbar-gutter: stable;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-accent-400);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-400);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  /* Thin scrollbar tinted from the foreground. */
+  * {
+    scrollbar-color: color-mix(in srgb, var(--color-fg) 18%, transparent)
+      transparent;
+    scrollbar-width: thin;
+  }
+}
+/* ---------------------------------------------------------------------------
+   Robustness: the AOS library hides [data-aos] elements (opacity:0) until JS
+   animates them in. Never leave content invisible when motion is reduced or
+   JavaScript is unavailable.
+   --------------------------------------------------------------------------- */
+
+/* Before AOS has taken over (no JS, slow JS, or AOS disabled) the content
+   must be fully visible — reveal animations are an enhancement only. */
+[data-aos]:not(.aos-init) {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-rise-sm {
+    animation: none !important;
+    /* .animate-rise carries a static `opacity: 0`; with the animation off the
+       element must be forced visible, or the hero would never appear. */
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .animate-float,
+  .animate-float-slow {
+    animation: none !important;
+  }
+}
+
+.spotlight {
+  background: radial-gradient(ellipse at 77% 39%, #c6f6ff, transparent 50%),
+    linear-gradient(#fafefe, #f5f5f7);
+}
+.showcase {
+  display: grid;
+  grid-template-columns: 48% 52%;
+  max-width: 1152px;
+  margin: auto;
+  padding: 112px 24px 38px;
+  align-items: end;
+}
+.showcase h1 {
+  font-size: clamp(60px, 5.65vw, 78px);
+  line-height: 1.07;
+  letter-spacing: -0.065em;
+  font-weight: 750;
+}
+.showcase h1 span {
+  color: #087f99;
+}
+.showcase p {
+  max-width: 390px;
+}
+.stage {
+  grid-area: 1/2/3/3;
+  position: relative;
+  aspect-ratio: 10/9;
+  width: 100%;
+  align-self: center;
+}
+.orbit,
+.fan {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.fan {
+  display: grid;
+  place-items: center;
+}
+.fan img {
+  width: 100%;
+  border-radius: 10% / 5%;
+  box-shadow:
+    0 24px 40px -14px #20323e60,
+    0 0 0 4px #ffffffed;
+}
+.wing,
+.front {
+  position: absolute;
+  transition: scale 0.3s;
+}
+.wing {
+  width: 32%;
+  cursor: pointer;
+}
+.wing-0 {
+  left: 8%;
+  rotate: -13deg;
+}
+.wing-1 {
+  right: 8%;
+  rotate: 13deg;
+}
+.front {
+  width: 39%;
+  rotate: 3deg;
+}
+.front.wide {
+  width: 94%;
+  rotate: -3deg;
+}
+.wide img {
+  border-radius: 4% / 7%;
+}
+.wing:hover,
+.front:hover {
+  scale: 1.04;
+}
+.controls {
+  align-self: start;
+  margin-top: 30px;
+}
+.picker {
+  display: inline-flex;
+  padding: 10px;
+  gap: 14px;
+  border-radius: 24px;
+}
+.picker button {
+  width: clamp(42px, 12vw, 52px);
+  border-radius: 15px;
+  transition: transform 0.25s;
+}
+.picker img {
+  border-radius: inherit;
+}
+.picker button[aria-pressed="true"] {
+  outline: 3px solid #0891b2;
+  outline-offset: 2px;
+}
+.picker button:hover {
+  transform: translateY(-4px);
+}
+.showcase .btn {
+  min-height: 50px;
+  font-size: 16px;
+}
+.play-now,
+.btn-primary {
+  background: #0e7490;
+  color: white;
+  box-shadow: 0 9px 20px -8px #0891b299;
+}
+.play-now:hover,
+.btn-primary:hover {
+  background: #155e75;
+}
+.platforms {
+  padding: 20px 12px 32px;
+}
+.platforms a {
+  background: none;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  opacity: 0.8;
+}
+.platforms a:hover {
+  opacity: 1;
+}
+.platforms span span:first-child {
+  display: none;
+}
+.platforms span span:last-child {
+  font-size: 15px;
+}
+#games > div > div {
+  padding-top: 48px;
+}
+#games h2,
+#apps h2 {
+  font-family: var(--font-brand);
+  font-weight: 700;
+}
+#games .surface,
+#apps .surface {
+  background: linear-gradient(165deg, white 38%, #dcf7fc);
+}
+#games a:nth-child(2) .surface {
+  background: linear-gradient(165deg, white 38%, #ffebdc);
+}
+#games a:nth-child(3) .surface {
+  background: linear-gradient(165deg, white 38%, #dceaff);
+}
+#games a:nth-child(4) .surface {
+  background: linear-gradient(165deg, white 38%, #e7e3ff);
+}
+@media (max-width: 1023px) {
+  .showcase {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    padding: 100px 12px 16px;
+  }
+  .showcase h1 {
+    font-size: clamp(38px, 11vw, 64px);
+  }
+  .showcase p {
+    margin: 14px auto;
+    font-size: 16px;
+  }
+  .stage {
+    width: min(96%, 460px);
+  }
+  .controls {
+    align-self: center;
+    margin-top: 14px;
+  }
+  .showcase .btn {
+    padding: 10px 17px;
+    font-size: 14px;
+    min-height: 46px;
+  }
+  .platforms {
+    gap: 0;
+  }
+  .platforms a {
+    flex-direction: column;
+    height: auto;
+    padding: 10px;
+    gap: 6px;
+  }
+  .platforms span span:last-child {
+    font-size: 12px;
+  }
+}
+@media (max-width: 370px) {
+  header nav {
+    gap: 8px;
+  }
+  header .btn-sm {
+    padding: 8px;
+  }
+  header .font-brand {
+    font-size: 15px;
+  }
+  .picker {
+    gap: 10px;
+  }
+}

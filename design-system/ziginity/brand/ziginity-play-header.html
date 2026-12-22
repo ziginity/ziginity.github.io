@@ -1,0 +1,143 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&display=block">
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    width: 4096px;
+    height: 2304px;
+    overflow: hidden;
+    background: #080b0e;
+    font-family: Inter, system-ui, sans-serif;
+  }
+
+  /* Ambient studio glow */
+  .b {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(260px);
+  }
+  .v {
+    width: 2100px;
+    height: 1600px;
+    background: #22d3ee;
+    left: 520px;
+    top: 320px;
+    opacity: .10;
+  }
+  .t {
+    width: 1800px;
+    height: 1450px;
+    background: #ffffff;
+    right: 280px;
+    top: 520px;
+    opacity: .05;
+  }
+  .m {
+    width: 1500px;
+    height: 1150px;
+    background: #22d3ee;
+    left: 1750px;
+    top: 1150px;
+    opacity: .05;
+  }
+
+  /* Subtle concentric orbital hairlines */
+  .rings {
+    position: absolute;
+    inset: 0;
+    width: 4096px;
+    height: 2304px;
+    pointer-events: none;
+  }
+
+  /* Giant faint mark echo */
+  .echo {
+    position: absolute;
+    left: 50%;
+    top: 48%;
+    width: 2800px;
+    height: 2800px;
+    transform: translate(-50%, -50%);
+    opacity: .04;
+  }
+
+  /* Central safe area (48% width, slightly above center for mobile scrim/icon clearance) */
+  .safe {
+    position: absolute;
+    left: 50%;
+    top: 47%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 88px;
+  }
+
+  .mark {
+    width: 390px;
+    height: 390px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 28px 52px rgba(0, 0, 0, .65));
+  }
+
+  .txt {
+    display: grid;
+    gap: 20px;
+    color: #ffffff;
+  }
+
+  .name {
+    font-weight: 700;
+    font-size: 232px;
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+
+  .tag {
+    font-weight: 500;
+    font-size: 62px;
+    letter-spacing: -0.012em;
+    color: rgba(255, 255, 255, .64);
+    white-space: nowrap;
+  }
+
+  .tag b {
+    color: #ffffff;
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+  <div class="b v"></div>
+  <div class="b t"></div>
+  <div class="b m"></div>
+
+  <svg class="rings" viewBox="0 0 4096 2304" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="2048" cy="1083" r="980" stroke="#22d3ee" stroke-opacity=".07" stroke-width="2"/>
+    <circle cx="2048" cy="1083" r="1420" stroke="#ffffff" stroke-opacity=".045" stroke-width="2"/>
+    <circle cx="2048" cy="1083" r="1860" stroke="#22d3ee" stroke-opacity=".04" stroke-width="2"/>
+  </svg>
+
+  <svg class="echo" viewBox="6 6 108 108" fill="#ffffff" xmlns="http://www.w3.org/2000/svg">
+    <path d="M34.73 25.21A43 43 0 0 1 59.18 17.01L109.81 16.04L47.62 85.11A28 28 0 0 0 79.45 80.14L85.27 94.79A43 43 0 0 1 60.82 102.99L10.19 103.96L72.38 34.89A28 28 0 0 0 40.55 39.86Z"/>
+    <path d="M29.77 29.42A43 43 0 0 0 22.34 80.75L33.33 68.54A28 28 0 0 1 36.44 44.87Z"/>
+    <path d="M90.23 90.58A43 43 0 0 0 97.66 39.25L86.67 51.46A28 28 0 0 1 83.56 75.13Z"/>
+  </svg>
+
+  <div class="safe">
+    <svg class="mark" viewBox="6 6 108 108" fill="#22d3ee" xmlns="http://www.w3.org/2000/svg">
+      <path d="M34.73 25.21A43 43 0 0 1 59.18 17.01L109.81 16.04L47.62 85.11A28 28 0 0 0 79.45 80.14L85.27 94.79A43 43 0 0 1 60.82 102.99L10.19 103.96L72.38 34.89A28 28 0 0 0 40.55 39.86Z"/>
+      <path d="M29.77 29.42A43 43 0 0 0 22.34 80.75L33.33 68.54A28 28 0 0 1 36.44 44.87Z"/>
+      <path d="M90.23 90.58A43 43 0 0 0 97.66 39.25L86.67 51.46A28 28 0 0 1 83.56 75.13Z"/>
+    </svg>
+    <div class="txt">
+      <div class="name">Ziginity</div>
+      <div class="tag">Every game, <b>one twist</b> nobody saw coming.</div>
+    </div>
+  </div>
+</body>
+</html>

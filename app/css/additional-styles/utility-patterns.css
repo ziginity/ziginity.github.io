@@ -1,0 +1,33 @@
+/* Buttons */
+.btn,
+.btn-sm {
+  @apply inline-flex items-center justify-center gap-2 rounded-full text-sm font-semibold whitespace-nowrap transition-all duration-200;
+}
+
+.btn {
+  @apply px-6 py-3;
+}
+
+.btn-sm {
+  @apply px-4 py-2 text-[13px];
+}
+
+/* Primary: a solid ink capsule with white text, as Apple's filled buttons. */
+.btn-primary {
+  @apply bg-fg text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_6px_16px_-8px_rgba(0,0,0,0.5)] hover:bg-[#424245] active:scale-[0.97];
+}
+
+/* Secondary: a liquid-glass capsule. */
+.btn-ghost {
+  @apply glass text-fg hover:bg-white/60 active:scale-[0.97];
+}
+
+/* Section label: small and quiet, Apple-style (no pip, no tracking). */
+.eyebrow {
+  @apply inline-flex items-center gap-2 text-[15px] font-semibold text-fg/55;
+}
+
+/* Panel: a white content card. */
+.panel {
+  @apply surface;
+}

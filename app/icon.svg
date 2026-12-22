@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 6 108 108">
+<!-- Favicon: Ziginity 1D orbital spear-Z in Orbital Cyan (#0891b2 light / #22d3ee dark). -->
+<style>
+  path { fill: #0891b2; }
+  @media (prefers-color-scheme: dark) { path { fill: #22d3ee; } }
+</style>
+<path d="M34.73 25.21A43 43 0 0 1 59.18 17.01L109.81 16.04L47.62 85.11A28 28 0 0 0 79.45 80.14L85.27 94.79A43 43 0 0 1 60.82 102.99L10.19 103.96L72.38 34.89A28 28 0 0 0 40.55 39.86Z" fill="#0891b2"/>
+<path d="M29.77 29.42A43 43 0 0 0 22.34 80.75L33.33 68.54A28 28 0 0 1 36.44 44.87Z" fill="#0891b2"/>
+<path d="M90.23 90.58A43 43 0 0 0 97.66 39.25L86.67 51.46A28 28 0 0 1 83.56 75.13Z" fill="#0891b2"/>
+</svg>
